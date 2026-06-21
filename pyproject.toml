@@ -1,0 +1,25 @@
+[project]
+name = "lapylace"
+version = "0.1.0"
+description = "Formula-first Bayesian regression for Python, backed by CmdStanPy."
+readme = "README.md"
+authors = [
+    { name = "Apoorva Lal", email = "lal.apoorva@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "arviz>=0.18",
+    "cmdstanpy>=1.2",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "patsy>=0.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
