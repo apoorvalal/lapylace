@@ -4,8 +4,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import patsy
 from cmdstanpy import CmdStanModel
+from formulaic import model_matrix
 
 from .families import Family, gaussian
 from .fit import BayesGLMFit
@@ -37,6 +37,10 @@ def _coerce_y(y: np.ndarray, family: Family) -> np.ndarray:
     raise ValueError(f"Unsupported family: {family.name}")
 
 
+def _drop_intercept(x: pd.DataFrame) -> pd.DataFrame:
+    return x.drop(columns=["Intercept"], errors="ignore")
+
+
 def stan_glm(
     formula: str,
     data: pd.DataFrame,
@@ -50,7 +54,7 @@ def stan_glm(
     compile: bool = True,
     **sample_kwargs,
 ) -> BayesGLMFit | CmdStanModel:
-    """Fit a Bayesian GLM from a Patsy formula.
+    """Fit a Bayesian GLM from a Formulaic formula.
 
     Parameters mirror the common `rstanarm::stan_glm()` path: a formula,
     a data frame, a likelihood family, weakly informative priors, and
@@ -58,8 +62,10 @@ def stan_glm(
     """
 
     family = family or gaussian()
-    y, x = patsy.dmatrices(formula, data, return_type="dataframe")
-    response = y.design_info.column_names[0]
+    matrices = model_matrix(formula, data, output="pandas")
+    y = matrices.lhs
+    x = _drop_intercept(matrices.rhs)
+    response = y.columns[0]
     y_arr = _coerce_y(y.to_numpy(), family)
     x_arr = x.to_numpy()
     columns = list(x.columns)
@@ -87,7 +93,7 @@ def stan_glm(
         formula=formula,
         family=family,
         result=result,
-        design_info=x.design_info,
+        model_spec=matrices.rhs.model_spec,
         response_name=response,
         columns=columns,
     )

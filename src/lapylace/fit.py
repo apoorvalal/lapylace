@@ -6,8 +6,8 @@ from typing import Any
 import arviz as az
 import numpy as np
 import pandas as pd
-import patsy
 from cmdstanpy import CmdStanMCMC
+from formulaic.model_spec import ModelSpec
 
 from .families import Family
 
@@ -19,7 +19,7 @@ class BayesGLMFit:
     formula: str
     family: Family
     result: CmdStanMCMC
-    design_info: patsy.DesignInfo
+    model_spec: ModelSpec
     response_name: str
     columns: list[str]
 
@@ -39,7 +39,8 @@ class BayesGLMFit:
         return self.stan_variables()["alpha"]
 
     def linear_predictor(self, data: pd.DataFrame) -> np.ndarray:
-        x_new = np.asarray(patsy.build_design_matrices([self.design_info], data)[0])
+        x_new_matrix = self.model_spec.get_model_matrix(data)
+        x_new = np.asarray(x_new_matrix.drop(columns=["Intercept"], errors="ignore"))
         return self.alpha_draws()[:, None] + self.beta_draws() @ x_new.T
 
     def posterior_epred(self, data: pd.DataFrame) -> np.ndarray:

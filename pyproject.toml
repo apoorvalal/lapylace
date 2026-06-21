@@ -10,9 +10,9 @@ requires-python = ">=3.12"
 dependencies = [
     "arviz>=0.18",
     "cmdstanpy>=1.2",
+    "formulaic>=1.2.2",
     "numpy>=1.26",
     "pandas>=2.0",
-    "patsy>=0.5",
 ]
 
 [build-system]
