@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="pdoc 16.0.0"/>
+    <title>lapylace API documentation</title>
+
+    <style>/*! * Bootstrap Reboot v5.0.0 (https://getbootstrap.com/) * Copyright 2011-2021 The Bootstrap Authors * Copyright 2011-2021 Twitter, Inc. * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE) * Forked from Normalize.css, licensed MIT (https://github.com/necolas/normalize.css/blob/master/LICENSE.md) */*,::after,::before{box-sizing:border-box}@media (prefers-reduced-motion:no-preference){:root{scroll-behavior:smooth}}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-size:1rem;font-weight:400;line-height:1.5;color:#212529;background-color:#fff;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}hr{margin:1rem 0;color:inherit;background-color:currentColor;border:0;opacity:.25}hr:not([size]){height:1px}h1,h2,h3,h4,h5,h6{margin-top:0;margin-bottom:.5rem;font-weight:500;line-height:1.2}h1{font-size:calc(1.375rem + 1.5vw)}@media (min-width:1200px){h1{font-size:2.5rem}}h2{font-size:calc(1.325rem + .9vw)}@media (min-width:1200px){h2{font-size:2rem}}h3{font-size:calc(1.3rem + .6vw)}@media (min-width:1200px){h3{font-size:1.75rem}}h4{font-size:calc(1.275rem + .3vw)}@media (min-width:1200px){h4{font-size:1.5rem}}h5{font-size:1.25rem}h6{font-size:1rem}p{margin-top:0;margin-bottom:1rem}abbr[data-bs-original-title],abbr[title]{-webkit-text-decoration:underline dotted;text-decoration:underline dotted;cursor:help;-webkit-text-decoration-skip-ink:none;text-decoration-skip-ink:none}address{margin-bottom:1rem;font-style:normal;line-height:inherit}ol,ul{padding-left:2rem}dl,ol,ul{margin-top:0;margin-bottom:1rem}ol ol,ol ul,ul ol,ul ul{margin-bottom:0}dt{font-weight:700}dd{margin-bottom:.5rem;margin-left:0}blockquote{margin:0 0 1rem}b,strong{font-weight:bolder}small{font-size:.875em}mark{padding:.2em;background-color:#fcf8e3}sub,sup{position:relative;font-size:.75em;line-height:0;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}a{color:#0d6efd;text-decoration:underline}a:hover{color:#0a58ca}a:not([href]):not([class]),a:not([href]):not([class]):hover{color:inherit;text-decoration:none}code,kbd,pre,samp{font-family:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:1em;direction:ltr;unicode-bidi:bidi-override}pre{display:block;margin-top:0;margin-bottom:1rem;overflow:auto;font-size:.875em}pre code{font-size:inherit;color:inherit;word-break:normal}code{font-size:.875em;color:#d63384;word-wrap:break-word}a>code{color:inherit}kbd{padding:.2rem .4rem;font-size:.875em;color:#fff;background-color:#212529;border-radius:.2rem}kbd kbd{padding:0;font-size:1em;font-weight:700}figure{margin:0 0 1rem}img,svg{vertical-align:middle}table{caption-side:bottom;border-collapse:collapse}caption{padding-top:.5rem;padding-bottom:.5rem;color:#6c757d;text-align:left}th{text-align:inherit;text-align:-webkit-match-parent}tbody,td,tfoot,th,thead,tr{border-color:inherit;border-style:solid;border-width:0}label{display:inline-block}button{border-radius:0}button:focus:not(:focus-visible){outline:0}button,input,optgroup,select,textarea{margin:0;font-family:inherit;font-size:inherit;line-height:inherit}button,select{text-transform:none}[role=button]{cursor:pointer}select{word-wrap:normal}select:disabled{opacity:1}[list]::-webkit-calendar-picker-indicator{display:none}[type=button],[type=reset],[type=submit],button{-webkit-appearance:button}[type=button]:not(:disabled),[type=reset]:not(:disabled),[type=submit]:not(:disabled),button:not(:disabled){cursor:pointer}::-moz-focus-inner{padding:0;border-style:none}textarea{resize:vertical}fieldset{min-width:0;padding:0;margin:0;border:0}legend{float:left;width:100%;padding:0;margin-bottom:.5rem;font-size:calc(1.275rem + .3vw);line-height:inherit}@media (min-width:1200px){legend{font-size:1.5rem}}legend+*{clear:left}::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-fields-wrapper,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-minute,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-text,::-webkit-datetime-edit-year-field{padding:0}::-webkit-inner-spin-button{height:auto}[type=search]{outline-offset:-2px;-webkit-appearance:textfield}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-color-swatch-wrapper{padding:0}::file-selector-button{font:inherit}::-webkit-file-upload-button{font:inherit;-webkit-appearance:button}output{display:inline-block}iframe{border:0}summary{display:list-item;cursor:pointer}progress{vertical-align:baseline}[hidden]{display:none!important}</style>
+    <style>/*! syntax-highlighting.css */pre{line-height:125%;}span.linenos{color:inherit; background-color:transparent; padding-left:5px; padding-right:20px;}.pdoc-code .hll{background-color:#ffffcc}.pdoc-code{background:#f8f8f8;}.pdoc-code .c{color:#3D7B7B; font-style:italic}.pdoc-code .err{border:1px solid #FF0000}.pdoc-code .k{color:#008000; font-weight:bold}.pdoc-code .o{color:#666666}.pdoc-code .ch{color:#3D7B7B; font-style:italic}.pdoc-code .cm{color:#3D7B7B; font-style:italic}.pdoc-code .cp{color:#9C6500}.pdoc-code .cpf{color:#3D7B7B; font-style:italic}.pdoc-code .c1{color:#3D7B7B; font-style:italic}.pdoc-code .cs{color:#3D7B7B; font-style:italic}.pdoc-code .gd{color:#A00000}.pdoc-code .ge{font-style:italic}.pdoc-code .gr{color:#E40000}.pdoc-code .gh{color:#000080; font-weight:bold}.pdoc-code .gi{color:#008400}.pdoc-code .go{color:#717171}.pdoc-code .gp{color:#000080; font-weight:bold}.pdoc-code .gs{font-weight:bold}.pdoc-code .gu{color:#800080; font-weight:bold}.pdoc-code .gt{color:#0044DD}.pdoc-code .kc{color:#008000; font-weight:bold}.pdoc-code .kd{color:#008000; font-weight:bold}.pdoc-code .kn{color:#008000; font-weight:bold}.pdoc-code .kp{color:#008000}.pdoc-code .kr{color:#008000; font-weight:bold}.pdoc-code .kt{color:#B00040}.pdoc-code .m{color:#666666}.pdoc-code .s{color:#BA2121}.pdoc-code .na{color:#687822}.pdoc-code .nb{color:#008000}.pdoc-code .nc{color:#0000FF; font-weight:bold}.pdoc-code .no{color:#880000}.pdoc-code .nd{color:#AA22FF}.pdoc-code .ni{color:#717171; font-weight:bold}.pdoc-code .ne{color:#CB3F38; font-weight:bold}.pdoc-code .nf{color:#0000FF}.pdoc-code .nl{color:#767600}.pdoc-code .nn{color:#0000FF; font-weight:bold}.pdoc-code .nt{color:#008000; font-weight:bold}.pdoc-code .nv{color:#19177C}.pdoc-code .ow{color:#AA22FF; font-weight:bold}.pdoc-code .w{color:#bbbbbb}.pdoc-code .mb{color:#666666}.pdoc-code .mf{color:#666666}.pdoc-code .mh{color:#666666}.pdoc-code .mi{color:#666666}.pdoc-code .mo{color:#666666}.pdoc-code .sa{color:#BA2121}.pdoc-code .sb{color:#BA2121}.pdoc-code .sc{color:#BA2121}.pdoc-code .dl{color:#BA2121}.pdoc-code .sd{color:#BA2121; font-style:italic}.pdoc-code .s2{color:#BA2121}.pdoc-code .se{color:#AA5D1F; font-weight:bold}.pdoc-code .sh{color:#BA2121}.pdoc-code .si{color:#A45A77; font-weight:bold}.pdoc-code .sx{color:#008000}.pdoc-code .sr{color:#A45A77}.pdoc-code .s1{color:#BA2121}.pdoc-code .ss{color:#19177C}.pdoc-code .bp{color:#008000}.pdoc-code .fm{color:#0000FF}.pdoc-code .vc{color:#19177C}.pdoc-code .vg{color:#19177C}.pdoc-code .vi{color:#19177C}.pdoc-code .vm{color:#19177C}.pdoc-code .il{color:#666666}</style>
+    <style>/*! theme.css */:root{--pdoc-background:#fff;}.pdoc{--text:#212529;--muted:#6c757d;--link:#3660a5;--link-hover:#1659c5;--code:#f8f8f8;--active:#fff598;--accent:#eee;--accent2:#c1c1c1;--nav-hover:rgba(255, 255, 255, 0.5);--name:#0066BB;--def:#008800;--annotation:#007020;}</style>
+    <style>/*! layout.css */html, body{width:100%;height:100%;}html, main{scroll-behavior:smooth;}body{background-color:var(--pdoc-background);}@media (max-width:769px){#navtoggle{cursor:pointer;position:absolute;width:50px;height:40px;top:1rem;right:1rem;border-color:var(--text);color:var(--text);display:flex;opacity:0.8;z-index:999;}#navtoggle:hover{opacity:1;}#togglestate + div{display:none;}#togglestate:checked + div{display:inherit;}main, header{padding:2rem 3vw;}header + main{margin-top:-3rem;}.git-button{display:none !important;}nav input[type="search"]{max-width:77%;}nav input[type="search"]:first-child{margin-top:-6px;}nav input[type="search"]:valid ~ *{display:none !important;}}@media (min-width:770px){:root{--sidebar-width:clamp(12.5rem, 28vw, 22rem);}nav{position:fixed;overflow:auto;height:100vh;width:var(--sidebar-width);}main, header{padding:3rem 2rem 3rem calc(var(--sidebar-width) + 3rem);width:calc(54rem + var(--sidebar-width));max-width:100%;}header + main{margin-top:-4rem;}#navtoggle{display:none;}}#togglestate{position:absolute;height:0;opacity:0;}nav.pdoc{--pad:clamp(0.5rem, 2vw, 1.75rem);--indent:1.5rem;background-color:var(--accent);border-right:1px solid var(--accent2);box-shadow:0 0 20px rgba(50, 50, 50, .2) inset;padding:0 0 0 var(--pad);overflow-wrap:anywhere;scrollbar-width:thin; scrollbar-color:var(--accent2) transparent; z-index:1}nav.pdoc::-webkit-scrollbar{width:.4rem; }nav.pdoc::-webkit-scrollbar-thumb{background-color:var(--accent2); }nav.pdoc > div{padding:var(--pad) 0;}nav.pdoc .module-list-button{display:inline-flex;align-items:center;color:var(--text);border-color:var(--muted);margin-bottom:1rem;}nav.pdoc .module-list-button:hover{border-color:var(--text);}nav.pdoc input[type=search]{display:block;outline-offset:0;width:calc(100% - var(--pad));}nav.pdoc .logo{max-width:calc(100% - var(--pad));max-height:35vh;display:block;margin:0 auto 1rem;transform:translate(calc(-.5 * var(--pad)), 0);}nav.pdoc ul{list-style:none;padding-left:0;}nav.pdoc > div > ul{margin-left:calc(0px - var(--pad));}nav.pdoc li a{padding:.2rem 0 .2rem calc(var(--pad) + var(--indent));}nav.pdoc > div > ul > li > a{padding-left:var(--pad);}nav.pdoc li{transition:all 100ms;}nav.pdoc li:hover{background-color:var(--nav-hover);}nav.pdoc a, nav.pdoc a:hover{color:var(--text);}nav.pdoc a{display:block;}nav.pdoc > h2:first-of-type{margin-top:1.5rem;}nav.pdoc .class:before{content:"class ";color:var(--muted);}nav.pdoc .function:after{content:"()";color:var(--muted);}nav.pdoc footer:before{content:"";display:block;width:calc(100% - var(--pad));border-top:solid var(--accent2) 1px;margin-top:1.5rem;padding-top:.5rem;}nav.pdoc footer{font-size:small;}</style>
+    <style>/*! content.css */.pdoc{color:var(--text);box-sizing:border-box;line-height:1.5;background:none;}.pdoc .pdoc-button{cursor:pointer;display:inline-block;border:solid black 1px;border-radius:2px;font-size:.75rem;padding:calc(0.5em - 1px) 1em;transition:100ms all;}.pdoc .alert{padding:1rem 1rem 1rem calc(1.5rem + 24px);border:1px solid transparent;border-radius:.25rem;background-repeat:no-repeat;background-position:.75rem center;margin-bottom:1rem;}.pdoc .alert > em{display:none;}.pdoc .alert > *:last-child{margin-bottom:0;}.pdoc .alert.note{color:#084298;background-color:#cfe2ff;border-color:#b6d4fe;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23084298%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%2016A8%208%200%201%200%208%200a8%208%200%200%200%200%2016zm.93-9.412-1%204.705c-.07.34.029.533.304.533.194%200%20.487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703%200-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381%202.29-.287zM8%205.5a1%201%200%201%201%200-2%201%201%200%200%201%200%202z%22/%3E%3C/svg%3E");}.pdoc .alert.tip{color:#0a3622;background-color:#d1e7dd;border-color:#a3cfbb;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%230a3622%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M2%206a6%206%200%201%201%2010.174%204.31c-.203.196-.359.4-.453.619l-.762%201.769A.5.5%200%200%201%2010.5%2013a.5.5%200%200%201%200%201%20.5.5%200%200%201%200%201l-.224.447a1%201%200%200%201-.894.553H6.618a1%201%200%200%201-.894-.553L5.5%2015a.5.5%200%200%201%200-1%20.5.5%200%200%201%200-1%20.5.5%200%200%201-.46-.302l-.761-1.77a2%202%200%200%200-.453-.618A5.98%205.98%200%200%201%202%206m6-5a5%205%200%200%200-3.479%208.592c.263.254.514.564.676.941L5.83%2012h4.342l.632-1.467c.162-.377.413-.687.676-.941A5%205%200%200%200%208%201%22/%3E%3C/svg%3E");}.pdoc .alert.important{color:#055160;background-color:#cff4fc;border-color:#9eeaf9;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23055160%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M2%200a2%202%200%200%200-2%202v12a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V2a2%202%200%200%200-2-2zm6%204c.535%200%20.954.462.9.995l-.35%203.507a.552.552%200%200%201-1.1%200L7.1%204.995A.905.905%200%200%201%208%204m.002%206a1%201%200%201%201%200%202%201%201%200%200%201%200-2%22/%3E%3C/svg%3E");}.pdoc .alert.warning{color:#664d03;background-color:#fff3cd;border-color:#ffecb5;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23664d03%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8.982%201.566a1.13%201.13%200%200%200-1.96%200L.165%2013.233c-.457.778.091%201.767.98%201.767h13.713c.889%200%201.438-.99.98-1.767L8.982%201.566zM8%205c.535%200%20.954.462.9.995l-.35%203.507a.552.552%200%200%201-1.1%200L7.1%205.995A.905.905%200%200%201%208%205zm.002%206a1%201%200%201%201%200%202%201%201%200%200%201%200-2z%22/%3E%3C/svg%3E");}.pdoc .alert.caution{color:#842029;background-color:#f8d7da;border-color:#f5c2c7;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23842029%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M11.46.146A.5.5%200%200%200%2011.107%200H4.893a.5.5%200%200%200-.353.146L.146%204.54A.5.5%200%200%200%200%204.893v6.214a.5.5%200%200%200%20.146.353l4.394%204.394a.5.5%200%200%200%20.353.146h6.214a.5.5%200%200%200%20.353-.146l4.394-4.394a.5.5%200%200%200%20.146-.353V4.893a.5.5%200%200%200-.146-.353zM8%204c.535%200%20.954.462.9.995l-.35%203.507a.552.552%200%200%201-1.1%200L7.1%204.995A.905.905%200%200%201%208%204m.002%206a1%201%200%201%201%200%202%201%201%200%200%201%200-2%22/%3E%3C/svg%3E");}.pdoc .alert.danger{color:#842029;background-color:#f8d7da;border-color:#f5c2c7;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23842029%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M5.52.359A.5.5%200%200%201%206%200h4a.5.5%200%200%201%20.474.658L8.694%206H12.5a.5.5%200%200%201%20.395.807l-7%209a.5.5%200%200%201-.873-.454L6.823%209.5H3.5a.5.5%200%200%201-.48-.641l2.5-8.5z%22/%3E%3C/svg%3E");}.pdoc .visually-hidden{position:absolute !important;width:1px !important;height:1px !important;padding:0 !important;margin:-1px !important;overflow:hidden !important;clip:rect(0, 0, 0, 0) !important;white-space:nowrap !important;border:0 !important;}.pdoc h1, .pdoc h2, .pdoc h3{font-weight:300;margin:.3em 0;padding:.2em 0;}.pdoc > section:not(.module-info) h1{font-size:1.5rem;font-weight:500;}.pdoc > section:not(.module-info) h2{font-size:1.4rem;font-weight:500;}.pdoc > section:not(.module-info) h3{font-size:1.3rem;font-weight:500;}.pdoc > section:not(.module-info) h4{font-size:1.2rem;}.pdoc > section:not(.module-info) h5{font-size:1.1rem;}.pdoc a{text-decoration:none;color:var(--link);}.pdoc a:hover{color:var(--link-hover);}.pdoc blockquote{margin-left:2rem;}.pdoc pre{border-top:1px solid var(--accent2);border-bottom:1px solid var(--accent2);margin-top:0;margin-bottom:1em;padding:.5rem 0 .5rem .5rem;overflow-x:auto;background-color:var(--code);}.pdoc code{color:var(--text);padding:.2em .4em;margin:0;font-size:85%;background-color:var(--accent);border-radius:6px;}.pdoc a > code{color:inherit;}.pdoc pre > code{display:inline-block;font-size:inherit;background:none;border:none;padding:0;}.pdoc > section:not(.module-info){margin-bottom:1.5rem;}.pdoc .modulename{margin-top:0;font-weight:bold;}.pdoc .modulename a{color:var(--link);transition:100ms all;}.pdoc .git-button{float:right;border:solid var(--link) 1px;}.pdoc .git-button:hover{background-color:var(--link);color:var(--pdoc-background);}.view-source-toggle-state,.view-source-toggle-state ~ .pdoc-code{display:none;}.view-source-toggle-state:checked ~ .pdoc-code{display:block;}.view-source-button{display:inline-block;float:right;font-size:.75rem;line-height:1.5rem;color:var(--muted);padding:0 .4rem 0 1.3rem;cursor:pointer;text-indent:-2px;}.view-source-button > span{visibility:hidden;}.module-info .view-source-button{float:none;display:flex;justify-content:flex-end;margin:-1.2rem .4rem -.2rem 0;}.view-source-button::before{position:absolute;content:"View Source";display:list-item;list-style-type:disclosure-closed;}.view-source-toggle-state:checked ~ .attr .view-source-button::before,.view-source-toggle-state:checked ~ .view-source-button::before{list-style-type:disclosure-open;}.pdoc .docstring{margin-bottom:1.5rem;}.pdoc section:not(.module-info) .docstring{margin-left:clamp(0rem, 5vw - 2rem, 1rem);}.pdoc .docstring .pdoc-code{margin-left:1em;margin-right:1em;}.pdoc h1:target,.pdoc h2:target,.pdoc h3:target,.pdoc h4:target,.pdoc h5:target,.pdoc h6:target,.pdoc .pdoc-code > pre > span:target{background-color:var(--active);box-shadow:-1rem 0 0 0 var(--active);}.pdoc .pdoc-code > pre > span:target{display:block;}.pdoc div:target > .attr,.pdoc section:target > .attr,.pdoc dd:target > a{background-color:var(--active);}.pdoc *{scroll-margin:2rem;}.pdoc .pdoc-code .linenos{user-select:none;}.pdoc .attr:hover{filter:contrast(0.95);}.pdoc section, .pdoc .classattr{position:relative;}.pdoc .headerlink{--width:clamp(1rem, 3vw, 2rem);position:absolute;top:0;left:calc(0rem - var(--width));transition:all 100ms ease-in-out;opacity:0;}.pdoc .headerlink::before{content:"#";display:block;text-align:center;width:var(--width);height:2.3rem;line-height:2.3rem;font-size:1.5rem;}.pdoc .attr:hover ~ .headerlink,.pdoc *:target > .headerlink,.pdoc .headerlink:hover{opacity:1;}.pdoc .attr{display:block;margin:.5rem 0 .5rem;padding:.4rem .4rem .4rem 1rem;background-color:var(--accent);overflow-x:auto;}.pdoc .classattr{margin-left:2rem;}.pdoc .decorator-deprecated{color:#842029;}.pdoc .decorator-deprecated ~ span{filter:grayscale(1) opacity(0.8);}.pdoc .name{color:var(--name);font-weight:bold;}.pdoc .def{color:var(--def);font-weight:bold;}.pdoc .signature{background-color:transparent;}.pdoc .param, .pdoc .return-annotation{white-space:pre;}.pdoc .signature.multiline .param{display:block;}.pdoc .signature.condensed .param{display:inline-block;}.pdoc .annotation{color:var(--annotation);}.pdoc .view-value-toggle-state,.pdoc .view-value-toggle-state ~ .default_value{display:none;}.pdoc .view-value-toggle-state:checked ~ .default_value{display:inherit;}.pdoc .view-value-button{font-size:.5rem;vertical-align:middle;border-style:dashed;margin-top:-0.1rem;}.pdoc .view-value-button:hover{background:white;}.pdoc .view-value-button::before{content:"show";text-align:center;width:2.2em;display:inline-block;}.pdoc .view-value-toggle-state:checked ~ .view-value-button::before{content:"hide";}.pdoc .inherited{margin-left:2rem;}.pdoc .inherited dt{font-weight:700;}.pdoc .inherited dt, .pdoc .inherited dd{display:inline;margin-left:0;margin-bottom:.5rem;}.pdoc .inherited dd:not(:last-child):after{content:", ";}.pdoc .inherited .class:before{content:"class ";}.pdoc .inherited .function a:after{content:"()";}.pdoc .search-result .docstring{overflow:auto;max-height:25vh;}.pdoc .search-result.focused > .attr{background-color:var(--active);}.pdoc .attribution{margin-top:2rem;display:block;opacity:0.5;transition:all 200ms;filter:grayscale(100%);}.pdoc .attribution:hover{opacity:1;filter:grayscale(0%);}.pdoc .attribution img{margin-left:5px;height:27px;vertical-align:bottom;width:50px;transition:all 200ms;}.pdoc table{display:block;width:max-content;max-width:100%;overflow:auto;margin-bottom:1rem;}.pdoc table th{font-weight:600;}.pdoc table th, .pdoc table td{padding:6px 13px;border:1px solid var(--accent2);}</style>
+    <style>/*! custom.css */</style></head>
+<body>
+    <nav class="pdoc">
+        <label id="navtoggle" for="togglestate" class="pdoc-button"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke-linecap='round' stroke="currentColor" stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg></label>
+        <input id="togglestate" type="checkbox" aria-hidden="true" tabindex="-1">
+        <div>
+
+
+
+
+            <h2>API Documentation</h2>
+                <ul class="memberlist">
+            <li>
+                    <a class="class" href="#BayesGLMFit">BayesGLMFit</a>
+                            <ul class="memberlist">
+                        <li>
+                                <a class="function" href="#BayesGLMFit.__init__">BayesGLMFit</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#BayesGLMFit.formula">formula</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#BayesGLMFit.family">family</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#BayesGLMFit.result">result</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#BayesGLMFit.model_spec">model_spec</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#BayesGLMFit.response_name">response_name</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#BayesGLMFit.columns">columns</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#BayesGLMFit.draws_pd">draws_pd</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#BayesGLMFit.summary">summary</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#BayesGLMFit.stan_variables">stan_variables</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#BayesGLMFit.beta_draws">beta_draws</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#BayesGLMFit.alpha_draws">alpha_draws</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#BayesGLMFit.linear_predictor">linear_predictor</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#BayesGLMFit.posterior_epred">posterior_epred</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#BayesGLMFit.posterior_predict">posterior_predict</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#BayesGLMFit.to_arviz">to_arviz</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#BayesGLMFit.loo">loo</a>
+                        </li>
+                </ul>
+
+            </li>
+            <li>
+                    <a class="class" href="#Family">Family</a>
+                            <ul class="memberlist">
+                        <li>
+                                <a class="function" href="#Family.__init__">Family</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Family.name">name</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Family.link">link</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Family.stan_name">stan_name</a>
+                        </li>
+                </ul>
+
+            </li>
+            <li>
+                    <a class="class" href="#Prior">Prior</a>
+                            <ul class="memberlist">
+                        <li>
+                                <a class="function" href="#Prior.__init__">Prior</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Prior.distribution">distribution</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Prior.location">location</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Prior.scale">scale</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Prior.df">df</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#Prior.stan_lpdf">stan_lpdf</a>
+                        </li>
+                </ul>
+
+            </li>
+            <li>
+                    <a class="function" href="#bernoulli">bernoulli</a>
+            </li>
+            <li>
+                    <a class="function" href="#binomial">binomial</a>
+            </li>
+            <li>
+                    <a class="function" href="#cauchy">cauchy</a>
+            </li>
+            <li>
+                    <a class="function" href="#exponential">exponential</a>
+            </li>
+            <li>
+                    <a class="function" href="#gaussian">gaussian</a>
+            </li>
+            <li>
+                    <a class="function" href="#normal">normal</a>
+            </li>
+            <li>
+                    <a class="function" href="#poisson">poisson</a>
+            </li>
+            <li>
+                    <a class="function" href="#stan_glm">stan_glm</a>
+            </li>
+            <li>
+                    <a class="function" href="#student_t">student_t</a>
+            </li>
+    </ul>
+
+
+
+        <a class="attribution" title="pdoc: Python API documentation generator" href="https://pdoc.dev" target="_blank">
+            built with <span class="visually-hidden">pdoc</span><img
+                alt="pdoc logo"
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20role%3D%22img%22%20aria-label%3D%22pdoc%20logo%22%20width%3D%22300%22%20height%3D%22160%22%20viewBox%3D%220%200%20150%2080%22%3E%3Ctitle%3Epdoc%3C/title%3E%3Cpath%20d%3D%22M132.316%2048.886c.276-4.679%202.342-6.698%204.409-7.982s4.27-1.165%206.751-1.055c1.586.07%203.044.156%204.222-.482%201.142-.619%202.026-1.932%202.162-3.739.268-3.576-1.929-5.368-5.006-5.551s-7.599.524-10.517%201.606c-4.455%201.652-8.588%206.606-9.552%208.992s-2.342%206.193-1.745%2010.873%202.664%209.221%205.878%2011.79%205.878%203.808%2010.103%204.312%203.444.229%206.062.229%205.006-2.202%204.914-4.909-2.296-5.001-4.501-4.863-3.077.505-5.281.229-7.715-2.064-7.899-9.451z%22%20fill%3D%22%23198754%22/%3E%3Ccircle%20cx%3D%22101.504%22%20cy%3D%2248.943%22%20r%3D%2214.208%22%20fill%3D%22none%22%20stroke%3D%22%23198754%22%20stroke-width%3D%229.354%22/%3E%3Cpath%20d%3D%22M87.81.002c-3.637.065-5.001.454-7.014%201.232s-3.443%201.363-6.3%204.282c-1.723%201.76-3.148%205.019-3.776%207.329-.413%201.521-.316%202.63-.316%202.63l-.195%2034.612c.065%205.774-6.755%208.305-9.612%208.37s-9.678-1.038-9.743-9.408%207.128-9.521%208.362-9.521c1.413-.13%202.526-.021%203.718-.016%202.071.009%204.157-.778%204.092-4.671s-4.157-4.736-4.157-4.736c-6.3-.843-11.43%202.206-11.43%202.206S40.917%2038.15%2041.372%2049.634%2051.568%2068.19%2061.311%2068.125s18.316-7.007%2018.445-17.193l.13-22.772c.046-2.291%202.683-3.644%204.476-4.203.745-.232%201.694-.274%201.694-.274l10.457-.13s4.871-.324%207.729-3.114%204.352-6.294%204.352-6.294.974-3.049.13-4.606-.195-1.233-2.792-3.309-8.573-4.477-8.573-4.477S91.447-.063%2087.81.002zM0%2047.169l.065%2028.417S0%2080.127%204.481%2079.997s5.072-3.866%205.049-4.152l-.113-28.482s1.624-7.656%209.937-7.721%2010.002%206.942%2010.002%208.499-.909%2010.51-9.093%2010.51c-.948%200-2.99-.567-4.145-.272-3.919%201-3.194%204.554-3.194%204.554s.065%205.061%207.404%204.996%2018.575-6.034%2018.575-19.074S26.953%2030.04%2019.549%2029.91%201.234%2035.296%200%2047.169z%22%20fill%3D%22%23198754%22/%3E%3Cg%20transform%3D%22matrix%28.325601%200%200%20.325256%20-10.32669%20-45.802786%29%22%3E%3Ccircle%20cx%3D%22297.554%22%20cy%3D%22172.286%22%20r%3D%2216.5%22%20fill%3D%22%23fff%22/%3E%3Cellipse%20cx%3D%22297.709%22%20cy%3D%22172.642%22%20rx%3D%2211.071%22%20ry%3D%2210.871%22%20fill%3D%22%23105a48%22/%3E%3Ccircle%20cx%3D%22304.104%22%20cy%3D%22167.667%22%20r%3D%224.5%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3Cpath%20d%3D%22M94.661%2017.032l.893-1.476s.99.714%201.916.925%201.575.114%202.955.114l14.565-.162c1.283-.032%203.085-.762%203.02-3.293s-.373-3.503-.373-3.503l1.283-.487s.52.503.877%201.573.309%201.995.292%202.66-.227%201.541-.227%201.541%201.564-.308%202.359-1.038.823-.779%201.489-1.508.812-.86.812-.86.552-.13.877.26.341.957.065%201.46-1.672%202.206-3.247%203.066-2.76%201.427-3.929%201.768-3.848.73-7.063.714l-10.944-.114s-2.143-.081-3.02-.373-2.241-.973-2.598-1.265z%22%20fill%3D%22%23d36d49%22/%3E%3Cg%20fill%3D%22%23105a48%22%3E%3Cellipse%20cx%3D%2293.052%22%20cy%3D%2243.567%22%20rx%3D%22.869%22%20ry%3D%221.014%22%20transform%3D%22rotate%28341.022%29%22/%3E%3Cellipse%20cx%3D%22104.3%22%20cy%3D%22-16.184%22%20rx%3D%22.865%22%20ry%3D%221.009%22%20transform%3D%22rotate%2814.786%29%22/%3E%3C/g%3E%3C/svg%3E"/>
+        </a>
+</div>
+    </nav>
+    <main class="pdoc">
+            <section class="module-info">
+                    <h1 class="modulename">
+lapylace    </h1>
+
+                        <div class="docstring"><p>Formula-first Bayesian regression backed by CmdStanPy.</p>
+</div>
+
+                        <input id="mod-lapylace-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+
+                        <label class="view-source-button" for="mod-lapylace-view-source"><span>View Source</span></label>
+
+                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="sd">&quot;&quot;&quot;Formula-first Bayesian regression backed by CmdStanPy.&quot;&quot;&quot;</span>
+</span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a>
+</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.families</span><span class="w"> </span><span class="kn">import</span> <span class="n">Family</span><span class="p">,</span> <span class="n">bernoulli</span><span class="p">,</span> <span class="n">binomial</span><span class="p">,</span> <span class="n">gaussian</span><span class="p">,</span> <span class="n">poisson</span>
+</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.fit</span><span class="w"> </span><span class="kn">import</span> <span class="n">BayesGLMFit</span>
+</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.glm</span><span class="w"> </span><span class="kn">import</span> <span class="n">stan_glm</span>
+</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.priors</span><span class="w"> </span><span class="kn">import</span> <span class="n">Prior</span><span class="p">,</span> <span class="n">cauchy</span><span class="p">,</span> <span class="n">exponential</span><span class="p">,</span> <span class="n">normal</span><span class="p">,</span> <span class="n">student_t</span>
+</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a>
+</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a>    <span class="s2">&quot;BayesGLMFit&quot;</span><span class="p">,</span>
+</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a>    <span class="s2">&quot;Family&quot;</span><span class="p">,</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a>    <span class="s2">&quot;Prior&quot;</span><span class="p">,</span>
+</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>    <span class="s2">&quot;bernoulli&quot;</span><span class="p">,</span>
+</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>    <span class="s2">&quot;binomial&quot;</span><span class="p">,</span>
+</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>    <span class="s2">&quot;cauchy&quot;</span><span class="p">,</span>
+</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a>    <span class="s2">&quot;exponential&quot;</span><span class="p">,</span>
+</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a>    <span class="s2">&quot;gaussian&quot;</span><span class="p">,</span>
+</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>    <span class="s2">&quot;normal&quot;</span><span class="p">,</span>
+</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>    <span class="s2">&quot;poisson&quot;</span><span class="p">,</span>
+</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a>    <span class="s2">&quot;stan_glm&quot;</span><span class="p">,</span>
+</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>    <span class="s2">&quot;student_t&quot;</span><span class="p">,</span>
+</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a><span class="p">]</span>
+</span></pre></div>
+
+
+            </section>
+                <section id="BayesGLMFit">
+                            <input id="BayesGLMFit-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+                    <div class="decorator decorator-dataclass">@dataclass</div>
+
+    <span class="def">class</span>
+    <span class="name">BayesGLMFit</span>:
+
+                <label class="view-source-button" for="BayesGLMFit-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#BayesGLMFit"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="BayesGLMFit-16"><a href="#BayesGLMFit-16"><span class="linenos">16</span></a><span class="nd">@dataclass</span>
+</span><span id="BayesGLMFit-17"><a href="#BayesGLMFit-17"><span class="linenos">17</span></a><span class="k">class</span><span class="w"> </span><span class="nc">BayesGLMFit</span><span class="p">:</span>
+</span><span id="BayesGLMFit-18"><a href="#BayesGLMFit-18"><span class="linenos">18</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Fitted Bayesian generalized linear model.&quot;&quot;&quot;</span>
+</span><span id="BayesGLMFit-19"><a href="#BayesGLMFit-19"><span class="linenos">19</span></a>
+</span><span id="BayesGLMFit-20"><a href="#BayesGLMFit-20"><span class="linenos">20</span></a>    <span class="n">formula</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="BayesGLMFit-21"><a href="#BayesGLMFit-21"><span class="linenos">21</span></a>    <span class="n">family</span><span class="p">:</span> <span class="n">Family</span>
+</span><span id="BayesGLMFit-22"><a href="#BayesGLMFit-22"><span class="linenos">22</span></a>    <span class="n">result</span><span class="p">:</span> <span class="n">CmdStanMCMC</span>
+</span><span id="BayesGLMFit-23"><a href="#BayesGLMFit-23"><span class="linenos">23</span></a>    <span class="n">model_spec</span><span class="p">:</span> <span class="n">ModelSpec</span>
+</span><span id="BayesGLMFit-24"><a href="#BayesGLMFit-24"><span class="linenos">24</span></a>    <span class="n">response_name</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="BayesGLMFit-25"><a href="#BayesGLMFit-25"><span class="linenos">25</span></a>    <span class="n">columns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</span><span id="BayesGLMFit-26"><a href="#BayesGLMFit-26"><span class="linenos">26</span></a>
+</span><span id="BayesGLMFit-27"><a href="#BayesGLMFit-27"><span class="linenos">27</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">draws_pd</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+</span><span id="BayesGLMFit-28"><a href="#BayesGLMFit-28"><span class="linenos">28</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">draws_pd</span><span class="p">(</span><span class="nb">vars</span><span class="o">=</span><span class="n">variables</span><span class="p">)</span>
+</span><span id="BayesGLMFit-29"><a href="#BayesGLMFit-29"><span class="linenos">29</span></a>
+</span><span id="BayesGLMFit-30"><a href="#BayesGLMFit-30"><span class="linenos">30</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+</span><span id="BayesGLMFit-31"><a href="#BayesGLMFit-31"><span class="linenos">31</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="nb">vars</span><span class="o">=</span><span class="n">variables</span><span class="p">)</span>
+</span><span id="BayesGLMFit-32"><a href="#BayesGLMFit-32"><span class="linenos">32</span></a>
+</span><span id="BayesGLMFit-33"><a href="#BayesGLMFit-33"><span class="linenos">33</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">stan_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+</span><span id="BayesGLMFit-34"><a href="#BayesGLMFit-34"><span class="linenos">34</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">stan_variables</span><span class="p">()</span>
+</span><span id="BayesGLMFit-35"><a href="#BayesGLMFit-35"><span class="linenos">35</span></a>
+</span><span id="BayesGLMFit-36"><a href="#BayesGLMFit-36"><span class="linenos">36</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">beta_draws</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span id="BayesGLMFit-37"><a href="#BayesGLMFit-37"><span class="linenos">37</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">stan_variables</span><span class="p">()[</span><span class="s2">&quot;beta&quot;</span><span class="p">]</span>
+</span><span id="BayesGLMFit-38"><a href="#BayesGLMFit-38"><span class="linenos">38</span></a>
+</span><span id="BayesGLMFit-39"><a href="#BayesGLMFit-39"><span class="linenos">39</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">alpha_draws</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span id="BayesGLMFit-40"><a href="#BayesGLMFit-40"><span class="linenos">40</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">stan_variables</span><span class="p">()[</span><span class="s2">&quot;alpha&quot;</span><span class="p">]</span>
+</span><span id="BayesGLMFit-41"><a href="#BayesGLMFit-41"><span class="linenos">41</span></a>
+</span><span id="BayesGLMFit-42"><a href="#BayesGLMFit-42"><span class="linenos">42</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">linear_predictor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span id="BayesGLMFit-43"><a href="#BayesGLMFit-43"><span class="linenos">43</span></a>        <span class="n">x_new_matrix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_spec</span><span class="o">.</span><span class="n">get_model_matrix</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span id="BayesGLMFit-44"><a href="#BayesGLMFit-44"><span class="linenos">44</span></a>        <span class="n">x_new</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x_new_matrix</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Intercept&quot;</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">))</span>
+</span><span id="BayesGLMFit-45"><a href="#BayesGLMFit-45"><span class="linenos">45</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha_draws</span><span class="p">()[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">beta_draws</span><span class="p">()</span> <span class="o">@</span> <span class="n">x_new</span><span class="o">.</span><span class="n">T</span>
+</span><span id="BayesGLMFit-46"><a href="#BayesGLMFit-46"><span class="linenos">46</span></a>
+</span><span id="BayesGLMFit-47"><a href="#BayesGLMFit-47"><span class="linenos">47</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">posterior_epred</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span id="BayesGLMFit-48"><a href="#BayesGLMFit-48"><span class="linenos">48</span></a>        <span class="n">eta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear_predictor</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span id="BayesGLMFit-49"><a href="#BayesGLMFit-49"><span class="linenos">49</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;gaussian&quot;</span><span class="p">:</span>
+</span><span id="BayesGLMFit-50"><a href="#BayesGLMFit-50"><span class="linenos">50</span></a>            <span class="k">return</span> <span class="n">eta</span>
+</span><span id="BayesGLMFit-51"><a href="#BayesGLMFit-51"><span class="linenos">51</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;bernoulli&quot;</span><span class="p">,</span> <span class="s2">&quot;binomial&quot;</span><span class="p">}:</span>
+</span><span id="BayesGLMFit-52"><a href="#BayesGLMFit-52"><span class="linenos">52</span></a>            <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">eta</span><span class="p">))</span>
+</span><span id="BayesGLMFit-53"><a href="#BayesGLMFit-53"><span class="linenos">53</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;poisson&quot;</span><span class="p">:</span>
+</span><span id="BayesGLMFit-54"><a href="#BayesGLMFit-54"><span class="linenos">54</span></a>            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">eta</span><span class="p">)</span>
+</span><span id="BayesGLMFit-55"><a href="#BayesGLMFit-55"><span class="linenos">55</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported family: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="BayesGLMFit-56"><a href="#BayesGLMFit-56"><span class="linenos">56</span></a>
+</span><span id="BayesGLMFit-57"><a href="#BayesGLMFit-57"><span class="linenos">57</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">posterior_predict</span><span class="p">(</span>
+</span><span id="BayesGLMFit-58"><a href="#BayesGLMFit-58"><span class="linenos">58</span></a>        <span class="bp">self</span><span class="p">,</span>
+</span><span id="BayesGLMFit-59"><a href="#BayesGLMFit-59"><span class="linenos">59</span></a>        <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+</span><span id="BayesGLMFit-60"><a href="#BayesGLMFit-60"><span class="linenos">60</span></a>        <span class="o">*</span><span class="p">,</span>
+</span><span id="BayesGLMFit-61"><a href="#BayesGLMFit-61"><span class="linenos">61</span></a>        <span class="n">trials</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="BayesGLMFit-62"><a href="#BayesGLMFit-62"><span class="linenos">62</span></a>        <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="BayesGLMFit-63"><a href="#BayesGLMFit-63"><span class="linenos">63</span></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span id="BayesGLMFit-64"><a href="#BayesGLMFit-64"><span class="linenos">64</span></a>        <span class="n">rng</span> <span class="o">=</span> <span class="n">rng</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">()</span>
+</span><span id="BayesGLMFit-65"><a href="#BayesGLMFit-65"><span class="linenos">65</span></a>        <span class="n">mu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">posterior_epred</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span id="BayesGLMFit-66"><a href="#BayesGLMFit-66"><span class="linenos">66</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;gaussian&quot;</span><span class="p">:</span>
+</span><span id="BayesGLMFit-67"><a href="#BayesGLMFit-67"><span class="linenos">67</span></a>            <span class="n">sigma</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stan_variables</span><span class="p">()[</span><span class="s2">&quot;sigma&quot;</span><span class="p">][:,</span> <span class="kc">None</span><span class="p">]</span>
+</span><span id="BayesGLMFit-68"><a href="#BayesGLMFit-68"><span class="linenos">68</span></a>            <span class="k">return</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span>
+</span><span id="BayesGLMFit-69"><a href="#BayesGLMFit-69"><span class="linenos">69</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;bernoulli&quot;</span><span class="p">:</span>
+</span><span id="BayesGLMFit-70"><a href="#BayesGLMFit-70"><span class="linenos">70</span></a>            <span class="k">return</span> <span class="n">rng</span><span class="o">.</span><span class="n">binomial</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">mu</span><span class="p">)</span>
+</span><span id="BayesGLMFit-71"><a href="#BayesGLMFit-71"><span class="linenos">71</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;poisson&quot;</span><span class="p">:</span>
+</span><span id="BayesGLMFit-72"><a href="#BayesGLMFit-72"><span class="linenos">72</span></a>            <span class="k">return</span> <span class="n">rng</span><span class="o">.</span><span class="n">poisson</span><span class="p">(</span><span class="n">mu</span><span class="p">)</span>
+</span><span id="BayesGLMFit-73"><a href="#BayesGLMFit-73"><span class="linenos">73</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;binomial&quot;</span><span class="p">:</span>
+</span><span id="BayesGLMFit-74"><a href="#BayesGLMFit-74"><span class="linenos">74</span></a>            <span class="k">if</span> <span class="n">trials</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="BayesGLMFit-75"><a href="#BayesGLMFit-75"><span class="linenos">75</span></a>                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;posterior_predict for binomial models requires trials&quot;</span><span class="p">)</span>
+</span><span id="BayesGLMFit-76"><a href="#BayesGLMFit-76"><span class="linenos">76</span></a>            <span class="k">return</span> <span class="n">rng</span><span class="o">.</span><span class="n">binomial</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">trials</span><span class="p">),</span> <span class="n">mu</span><span class="p">)</span>
+</span><span id="BayesGLMFit-77"><a href="#BayesGLMFit-77"><span class="linenos">77</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported family: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="BayesGLMFit-78"><a href="#BayesGLMFit-78"><span class="linenos">78</span></a>
+</span><span id="BayesGLMFit-79"><a href="#BayesGLMFit-79"><span class="linenos">79</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">to_arviz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">az</span><span class="o">.</span><span class="n">InferenceData</span><span class="p">:</span>
+</span><span id="BayesGLMFit-80"><a href="#BayesGLMFit-80"><span class="linenos">80</span></a>        <span class="k">return</span> <span class="n">az</span><span class="o">.</span><span class="n">from_cmdstanpy</span><span class="p">(</span><span class="n">posterior</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="p">,</span> <span class="n">log_likelihood</span><span class="o">=</span><span class="s2">&quot;log_lik&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span id="BayesGLMFit-81"><a href="#BayesGLMFit-81"><span class="linenos">81</span></a>
+</span><span id="BayesGLMFit-82"><a href="#BayesGLMFit-82"><span class="linenos">82</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">loo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">az</span><span class="o">.</span><span class="n">ELPDData</span><span class="p">:</span>
+</span><span id="BayesGLMFit-83"><a href="#BayesGLMFit-83"><span class="linenos">83</span></a>        <span class="k">return</span> <span class="n">az</span><span class="o">.</span><span class="n">loo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_arviz</span><span class="p">(),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Fitted Bayesian generalized linear model.</p>
+</div>
+
+
+                            <div id="BayesGLMFit.__init__" class="classattr">
+                                <div class="attr function">
+            
+        <span class="name">BayesGLMFit</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="n">formula</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">family</span><span class="p">:</span> <span class="n"><a href="#Family">Family</a></span>,</span><span class="param">	<span class="n">result</span><span class="p">:</span> <span class="n">cmdstanpy</span><span class="o">.</span><span class="n">stanfit</span><span class="o">.</span><span class="n">mcmc</span><span class="o">.</span><span class="n">CmdStanMCMC</span>,</span><span class="param">	<span class="n">model_spec</span><span class="p">:</span> <span class="n">formulaic</span><span class="o">.</span><span class="n">model_spec</span><span class="o">.</span><span class="n">ModelSpec</span>,</span><span class="param">	<span class="n">response_name</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">columns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span></span>)</span>
+
+        
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.__init__"></a>
+    
+    
+
+                            </div>
+                            <div id="BayesGLMFit.formula" class="classattr">
+                                <div class="attr variable">
+            <span class="name">formula</span><span class="annotation">: str</span>
+
+        
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.formula"></a>
+    
+    
+
+                            </div>
+                            <div id="BayesGLMFit.family" class="classattr">
+                                <div class="attr variable">
+            <span class="name">family</span><span class="annotation">: <a href="#Family">Family</a></span>
+
+        
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.family"></a>
+    
+    
+
+                            </div>
+                            <div id="BayesGLMFit.result" class="classattr">
+                                <div class="attr variable">
+            <span class="name">result</span><span class="annotation">: cmdstanpy.stanfit.mcmc.CmdStanMCMC</span>
+
+        
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.result"></a>
+    
+    
+
+                            </div>
+                            <div id="BayesGLMFit.model_spec" class="classattr">
+                                <div class="attr variable">
+            <span class="name">model_spec</span><span class="annotation">: formulaic.model_spec.ModelSpec</span>
+
+        
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.model_spec"></a>
+    
+    
+
+                            </div>
+                            <div id="BayesGLMFit.response_name" class="classattr">
+                                <div class="attr variable">
+            <span class="name">response_name</span><span class="annotation">: str</span>
+
+        
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.response_name"></a>
+    
+    
+
+                            </div>
+                            <div id="BayesGLMFit.columns" class="classattr">
+                                <div class="attr variable">
+            <span class="name">columns</span><span class="annotation">: list[str]</span>
+
+        
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.columns"></a>
+    
+    
+
+                            </div>
+                            <div id="BayesGLMFit.draws_pd" class="classattr">
+                                        <input id="BayesGLMFit.draws_pd-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">draws_pd</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span><span class="return-annotation">) -> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span>:</span></span>
+
+                <label class="view-source-button" for="BayesGLMFit.draws_pd-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.draws_pd"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="BayesGLMFit.draws_pd-27"><a href="#BayesGLMFit.draws_pd-27"><span class="linenos">27</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">draws_pd</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+</span><span id="BayesGLMFit.draws_pd-28"><a href="#BayesGLMFit.draws_pd-28"><span class="linenos">28</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">draws_pd</span><span class="p">(</span><span class="nb">vars</span><span class="o">=</span><span class="n">variables</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                            <div id="BayesGLMFit.summary" class="classattr">
+                                        <input id="BayesGLMFit.summary-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">summary</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span><span class="return-annotation">) -> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span>:</span></span>
+
+                <label class="view-source-button" for="BayesGLMFit.summary-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.summary"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="BayesGLMFit.summary-30"><a href="#BayesGLMFit.summary-30"><span class="linenos">30</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+</span><span id="BayesGLMFit.summary-31"><a href="#BayesGLMFit.summary-31"><span class="linenos">31</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="nb">vars</span><span class="o">=</span><span class="n">variables</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                            <div id="BayesGLMFit.stan_variables" class="classattr">
+                                        <input id="BayesGLMFit.stan_variables-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">stan_variables</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span></span><span class="return-annotation">) -> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>:</span></span>
+
+                <label class="view-source-button" for="BayesGLMFit.stan_variables-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.stan_variables"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="BayesGLMFit.stan_variables-33"><a href="#BayesGLMFit.stan_variables-33"><span class="linenos">33</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">stan_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+</span><span id="BayesGLMFit.stan_variables-34"><a href="#BayesGLMFit.stan_variables-34"><span class="linenos">34</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">stan_variables</span><span class="p">()</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                            <div id="BayesGLMFit.beta_draws" class="classattr">
+                                        <input id="BayesGLMFit.beta_draws-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">beta_draws</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span></span><span class="return-annotation">) -> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span>:</span></span>
+
+                <label class="view-source-button" for="BayesGLMFit.beta_draws-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.beta_draws"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="BayesGLMFit.beta_draws-36"><a href="#BayesGLMFit.beta_draws-36"><span class="linenos">36</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">beta_draws</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span id="BayesGLMFit.beta_draws-37"><a href="#BayesGLMFit.beta_draws-37"><span class="linenos">37</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">stan_variables</span><span class="p">()[</span><span class="s2">&quot;beta&quot;</span><span class="p">]</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                            <div id="BayesGLMFit.alpha_draws" class="classattr">
+                                        <input id="BayesGLMFit.alpha_draws-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">alpha_draws</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span></span><span class="return-annotation">) -> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span>:</span></span>
+
+                <label class="view-source-button" for="BayesGLMFit.alpha_draws-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.alpha_draws"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="BayesGLMFit.alpha_draws-39"><a href="#BayesGLMFit.alpha_draws-39"><span class="linenos">39</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">alpha_draws</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span id="BayesGLMFit.alpha_draws-40"><a href="#BayesGLMFit.alpha_draws-40"><span class="linenos">40</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">stan_variables</span><span class="p">()[</span><span class="s2">&quot;alpha&quot;</span><span class="p">]</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                            <div id="BayesGLMFit.linear_predictor" class="classattr">
+                                        <input id="BayesGLMFit.linear_predictor-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">linear_predictor</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">data</span><span class="p">:</span> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span></span><span class="return-annotation">) -> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span>:</span></span>
+
+                <label class="view-source-button" for="BayesGLMFit.linear_predictor-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.linear_predictor"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="BayesGLMFit.linear_predictor-42"><a href="#BayesGLMFit.linear_predictor-42"><span class="linenos">42</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">linear_predictor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span id="BayesGLMFit.linear_predictor-43"><a href="#BayesGLMFit.linear_predictor-43"><span class="linenos">43</span></a>        <span class="n">x_new_matrix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_spec</span><span class="o">.</span><span class="n">get_model_matrix</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span id="BayesGLMFit.linear_predictor-44"><a href="#BayesGLMFit.linear_predictor-44"><span class="linenos">44</span></a>        <span class="n">x_new</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x_new_matrix</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Intercept&quot;</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">))</span>
+</span><span id="BayesGLMFit.linear_predictor-45"><a href="#BayesGLMFit.linear_predictor-45"><span class="linenos">45</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha_draws</span><span class="p">()[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">beta_draws</span><span class="p">()</span> <span class="o">@</span> <span class="n">x_new</span><span class="o">.</span><span class="n">T</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                            <div id="BayesGLMFit.posterior_epred" class="classattr">
+                                        <input id="BayesGLMFit.posterior_epred-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">posterior_epred</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">data</span><span class="p">:</span> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span></span><span class="return-annotation">) -> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span>:</span></span>
+
+                <label class="view-source-button" for="BayesGLMFit.posterior_epred-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.posterior_epred"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="BayesGLMFit.posterior_epred-47"><a href="#BayesGLMFit.posterior_epred-47"><span class="linenos">47</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">posterior_epred</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span id="BayesGLMFit.posterior_epred-48"><a href="#BayesGLMFit.posterior_epred-48"><span class="linenos">48</span></a>        <span class="n">eta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear_predictor</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span id="BayesGLMFit.posterior_epred-49"><a href="#BayesGLMFit.posterior_epred-49"><span class="linenos">49</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;gaussian&quot;</span><span class="p">:</span>
+</span><span id="BayesGLMFit.posterior_epred-50"><a href="#BayesGLMFit.posterior_epred-50"><span class="linenos">50</span></a>            <span class="k">return</span> <span class="n">eta</span>
+</span><span id="BayesGLMFit.posterior_epred-51"><a href="#BayesGLMFit.posterior_epred-51"><span class="linenos">51</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;bernoulli&quot;</span><span class="p">,</span> <span class="s2">&quot;binomial&quot;</span><span class="p">}:</span>
+</span><span id="BayesGLMFit.posterior_epred-52"><a href="#BayesGLMFit.posterior_epred-52"><span class="linenos">52</span></a>            <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">eta</span><span class="p">))</span>
+</span><span id="BayesGLMFit.posterior_epred-53"><a href="#BayesGLMFit.posterior_epred-53"><span class="linenos">53</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;poisson&quot;</span><span class="p">:</span>
+</span><span id="BayesGLMFit.posterior_epred-54"><a href="#BayesGLMFit.posterior_epred-54"><span class="linenos">54</span></a>            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">eta</span><span class="p">)</span>
+</span><span id="BayesGLMFit.posterior_epred-55"><a href="#BayesGLMFit.posterior_epred-55"><span class="linenos">55</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported family: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                            <div id="BayesGLMFit.posterior_predict" class="classattr">
+                                        <input id="BayesGLMFit.posterior_predict-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">posterior_predict</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="bp">self</span>,</span><span class="param">	<span class="n">data</span><span class="p">:</span> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span>,</span><span class="param">	<span class="o">*</span>,</span><span class="param">	<span class="n">trials</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">rng</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">_generator</span><span class="o">.</span><span class="n">Generator</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span><span class="return-annotation">) -> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span>:</span></span>
+
+                <label class="view-source-button" for="BayesGLMFit.posterior_predict-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.posterior_predict"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="BayesGLMFit.posterior_predict-57"><a href="#BayesGLMFit.posterior_predict-57"><span class="linenos">57</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">posterior_predict</span><span class="p">(</span>
+</span><span id="BayesGLMFit.posterior_predict-58"><a href="#BayesGLMFit.posterior_predict-58"><span class="linenos">58</span></a>        <span class="bp">self</span><span class="p">,</span>
+</span><span id="BayesGLMFit.posterior_predict-59"><a href="#BayesGLMFit.posterior_predict-59"><span class="linenos">59</span></a>        <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+</span><span id="BayesGLMFit.posterior_predict-60"><a href="#BayesGLMFit.posterior_predict-60"><span class="linenos">60</span></a>        <span class="o">*</span><span class="p">,</span>
+</span><span id="BayesGLMFit.posterior_predict-61"><a href="#BayesGLMFit.posterior_predict-61"><span class="linenos">61</span></a>        <span class="n">trials</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="BayesGLMFit.posterior_predict-62"><a href="#BayesGLMFit.posterior_predict-62"><span class="linenos">62</span></a>        <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="BayesGLMFit.posterior_predict-63"><a href="#BayesGLMFit.posterior_predict-63"><span class="linenos">63</span></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span id="BayesGLMFit.posterior_predict-64"><a href="#BayesGLMFit.posterior_predict-64"><span class="linenos">64</span></a>        <span class="n">rng</span> <span class="o">=</span> <span class="n">rng</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">()</span>
+</span><span id="BayesGLMFit.posterior_predict-65"><a href="#BayesGLMFit.posterior_predict-65"><span class="linenos">65</span></a>        <span class="n">mu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">posterior_epred</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span id="BayesGLMFit.posterior_predict-66"><a href="#BayesGLMFit.posterior_predict-66"><span class="linenos">66</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;gaussian&quot;</span><span class="p">:</span>
+</span><span id="BayesGLMFit.posterior_predict-67"><a href="#BayesGLMFit.posterior_predict-67"><span class="linenos">67</span></a>            <span class="n">sigma</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stan_variables</span><span class="p">()[</span><span class="s2">&quot;sigma&quot;</span><span class="p">][:,</span> <span class="kc">None</span><span class="p">]</span>
+</span><span id="BayesGLMFit.posterior_predict-68"><a href="#BayesGLMFit.posterior_predict-68"><span class="linenos">68</span></a>            <span class="k">return</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span>
+</span><span id="BayesGLMFit.posterior_predict-69"><a href="#BayesGLMFit.posterior_predict-69"><span class="linenos">69</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;bernoulli&quot;</span><span class="p">:</span>
+</span><span id="BayesGLMFit.posterior_predict-70"><a href="#BayesGLMFit.posterior_predict-70"><span class="linenos">70</span></a>            <span class="k">return</span> <span class="n">rng</span><span class="o">.</span><span class="n">binomial</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">mu</span><span class="p">)</span>
+</span><span id="BayesGLMFit.posterior_predict-71"><a href="#BayesGLMFit.posterior_predict-71"><span class="linenos">71</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;poisson&quot;</span><span class="p">:</span>
+</span><span id="BayesGLMFit.posterior_predict-72"><a href="#BayesGLMFit.posterior_predict-72"><span class="linenos">72</span></a>            <span class="k">return</span> <span class="n">rng</span><span class="o">.</span><span class="n">poisson</span><span class="p">(</span><span class="n">mu</span><span class="p">)</span>
+</span><span id="BayesGLMFit.posterior_predict-73"><a href="#BayesGLMFit.posterior_predict-73"><span class="linenos">73</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;binomial&quot;</span><span class="p">:</span>
+</span><span id="BayesGLMFit.posterior_predict-74"><a href="#BayesGLMFit.posterior_predict-74"><span class="linenos">74</span></a>            <span class="k">if</span> <span class="n">trials</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="BayesGLMFit.posterior_predict-75"><a href="#BayesGLMFit.posterior_predict-75"><span class="linenos">75</span></a>                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;posterior_predict for binomial models requires trials&quot;</span><span class="p">)</span>
+</span><span id="BayesGLMFit.posterior_predict-76"><a href="#BayesGLMFit.posterior_predict-76"><span class="linenos">76</span></a>            <span class="k">return</span> <span class="n">rng</span><span class="o">.</span><span class="n">binomial</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">trials</span><span class="p">),</span> <span class="n">mu</span><span class="p">)</span>
+</span><span id="BayesGLMFit.posterior_predict-77"><a href="#BayesGLMFit.posterior_predict-77"><span class="linenos">77</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported family: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                            <div id="BayesGLMFit.to_arviz" class="classattr">
+                                        <input id="BayesGLMFit.to_arviz-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">to_arviz</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span></span><span class="return-annotation">) -> <span class="n">xarray</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">datatree</span><span class="o">.</span><span class="n">DataTree</span>:</span></span>
+
+                <label class="view-source-button" for="BayesGLMFit.to_arviz-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.to_arviz"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="BayesGLMFit.to_arviz-79"><a href="#BayesGLMFit.to_arviz-79"><span class="linenos">79</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">to_arviz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">az</span><span class="o">.</span><span class="n">InferenceData</span><span class="p">:</span>
+</span><span id="BayesGLMFit.to_arviz-80"><a href="#BayesGLMFit.to_arviz-80"><span class="linenos">80</span></a>        <span class="k">return</span> <span class="n">az</span><span class="o">.</span><span class="n">from_cmdstanpy</span><span class="p">(</span><span class="n">posterior</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="p">,</span> <span class="n">log_likelihood</span><span class="o">=</span><span class="s2">&quot;log_lik&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                            <div id="BayesGLMFit.loo" class="classattr">
+                                        <input id="BayesGLMFit.loo-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">loo</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span></span><span class="return-annotation">) -> <span class="n">arviz_stats</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">ELPDData</span>:</span></span>
+
+                <label class="view-source-button" for="BayesGLMFit.loo-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#BayesGLMFit.loo"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="BayesGLMFit.loo-82"><a href="#BayesGLMFit.loo-82"><span class="linenos">82</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">loo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">az</span><span class="o">.</span><span class="n">ELPDData</span><span class="p">:</span>
+</span><span id="BayesGLMFit.loo-83"><a href="#BayesGLMFit.loo-83"><span class="linenos">83</span></a>        <span class="k">return</span> <span class="n">az</span><span class="o">.</span><span class="n">loo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_arviz</span><span class="p">(),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                </section>
+                <section id="Family">
+                            <input id="Family-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+                    <div class="decorator decorator-dataclass">@dataclass(frozen=True)</div>
+
+    <span class="def">class</span>
+    <span class="name">Family</span>:
+
+                <label class="view-source-button" for="Family-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#Family"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Family-7"><a href="#Family-7"><span class="linenos"> 7</span></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="Family-8"><a href="#Family-8"><span class="linenos"> 8</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Family</span><span class="p">:</span>
+</span><span id="Family-9"><a href="#Family-9"><span class="linenos"> 9</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Regression likelihood family and link.&quot;&quot;&quot;</span>
+</span><span id="Family-10"><a href="#Family-10"><span class="linenos">10</span></a>
+</span><span id="Family-11"><a href="#Family-11"><span class="linenos">11</span></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="Family-12"><a href="#Family-12"><span class="linenos">12</span></a>    <span class="n">link</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="Family-13"><a href="#Family-13"><span class="linenos">13</span></a>
+</span><span id="Family-14"><a href="#Family-14"><span class="linenos">14</span></a>    <span class="nd">@property</span>
+</span><span id="Family-15"><a href="#Family-15"><span class="linenos">15</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">stan_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="Family-16"><a href="#Family-16"><span class="linenos">16</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">,</span> <span class="s2">&quot;_&quot;</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Regression likelihood family and link.</p>
+</div>
+
+
+                            <div id="Family.__init__" class="classattr">
+                                <div class="attr function">
+            
+        <span class="name">Family</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">name</span><span class="p">:</span> <span class="nb">str</span>, </span><span class="param"><span class="n">link</span><span class="p">:</span> <span class="nb">str</span></span>)</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Family.__init__"></a>
+    
+    
+
+                            </div>
+                            <div id="Family.name" class="classattr">
+                                <div class="attr variable">
+            <span class="name">name</span><span class="annotation">: str</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Family.name"></a>
+    
+    
+
+                            </div>
+                            <div id="Family.link" class="classattr">
+                                <div class="attr variable">
+            <span class="name">link</span><span class="annotation">: str</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Family.link"></a>
+    
+    
+
+                            </div>
+                            <div id="Family.stan_name" class="classattr">
+                                        <input id="Family.stan_name-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr variable">
+            <span class="name">stan_name</span><span class="annotation">: str</span>
+
+                <label class="view-source-button" for="Family.stan_name-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#Family.stan_name"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Family.stan_name-14"><a href="#Family.stan_name-14"><span class="linenos">14</span></a>    <span class="nd">@property</span>
+</span><span id="Family.stan_name-15"><a href="#Family.stan_name-15"><span class="linenos">15</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">stan_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="Family.stan_name-16"><a href="#Family.stan_name-16"><span class="linenos">16</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">,</span> <span class="s2">&quot;_&quot;</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                </section>
+                <section id="Prior">
+                            <input id="Prior-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+                    <div class="decorator decorator-dataclass">@dataclass(frozen=True)</div>
+
+    <span class="def">class</span>
+    <span class="name">Prior</span>:
+
+                <label class="view-source-button" for="Prior-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#Prior"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Prior-7"><a href="#Prior-7"><span class="linenos"> 7</span></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="Prior-8"><a href="#Prior-8"><span class="linenos"> 8</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Prior</span><span class="p">:</span>
+</span><span id="Prior-9"><a href="#Prior-9"><span class="linenos"> 9</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Scalar prior template applied independently to regression terms.&quot;&quot;&quot;</span>
+</span><span id="Prior-10"><a href="#Prior-10"><span class="linenos">10</span></a>
+</span><span id="Prior-11"><a href="#Prior-11"><span class="linenos">11</span></a>    <span class="n">distribution</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="Prior-12"><a href="#Prior-12"><span class="linenos">12</span></a>    <span class="n">location</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span id="Prior-13"><a href="#Prior-13"><span class="linenos">13</span></a>    <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span id="Prior-14"><a href="#Prior-14"><span class="linenos">14</span></a>    <span class="n">df</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="Prior-15"><a href="#Prior-15"><span class="linenos">15</span></a>
+</span><span id="Prior-16"><a href="#Prior-16"><span class="linenos">16</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">stan_lpdf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">variable</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="Prior-17"><a href="#Prior-17"><span class="linenos">17</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">distribution</span> <span class="o">==</span> <span class="s2">&quot;normal&quot;</span><span class="p">:</span>
+</span><span id="Prior-18"><a href="#Prior-18"><span class="linenos">18</span></a>            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">variable</span><span class="si">}</span><span class="s2"> ~ normal(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">location</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="si">}</span><span class="s2">);&quot;</span>
+</span><span id="Prior-19"><a href="#Prior-19"><span class="linenos">19</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">distribution</span> <span class="o">==</span> <span class="s2">&quot;student_t&quot;</span><span class="p">:</span>
+</span><span id="Prior-20"><a href="#Prior-20"><span class="linenos">20</span></a>            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">variable</span><span class="si">}</span><span class="s2"> ~ student_t(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">df</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">location</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="si">}</span><span class="s2">);&quot;</span>
+</span><span id="Prior-21"><a href="#Prior-21"><span class="linenos">21</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">distribution</span> <span class="o">==</span> <span class="s2">&quot;cauchy&quot;</span><span class="p">:</span>
+</span><span id="Prior-22"><a href="#Prior-22"><span class="linenos">22</span></a>            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">variable</span><span class="si">}</span><span class="s2"> ~ cauchy(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">location</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="si">}</span><span class="s2">);&quot;</span>
+</span><span id="Prior-23"><a href="#Prior-23"><span class="linenos">23</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">distribution</span> <span class="o">==</span> <span class="s2">&quot;exponential&quot;</span><span class="p">:</span>
+</span><span id="Prior-24"><a href="#Prior-24"><span class="linenos">24</span></a>            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">variable</span><span class="si">}</span><span class="s2"> ~ exponential(</span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="si">}</span><span class="s2">);&quot;</span>
+</span><span id="Prior-25"><a href="#Prior-25"><span class="linenos">25</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported prior distribution: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">distribution</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Scalar prior template applied independently to regression terms.</p>
+</div>
+
+
+                            <div id="Prior.__init__" class="classattr">
+                                <div class="attr function">
+            
+        <span class="name">Prior</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="n">distribution</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">location</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>,</span><span class="param">	<span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>,</span><span class="param">	<span class="n">df</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>)</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Prior.__init__"></a>
+    
+    
+
+                            </div>
+                            <div id="Prior.distribution" class="classattr">
+                                <div class="attr variable">
+            <span class="name">distribution</span><span class="annotation">: str</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Prior.distribution"></a>
+    
+    
+
+                            </div>
+                            <div id="Prior.location" class="classattr">
+                                <div class="attr variable">
+            <span class="name">location</span><span class="annotation">: float</span>        =
+<span class="default_value">0.0</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Prior.location"></a>
+    
+    
+
+                            </div>
+                            <div id="Prior.scale" class="classattr">
+                                <div class="attr variable">
+            <span class="name">scale</span><span class="annotation">: float</span>        =
+<span class="default_value">1.0</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Prior.scale"></a>
+    
+    
+
+                            </div>
+                            <div id="Prior.df" class="classattr">
+                                <div class="attr variable">
+            <span class="name">df</span><span class="annotation">: float | None</span>        =
+<span class="default_value">None</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Prior.df"></a>
+    
+    
+
+                            </div>
+                            <div id="Prior.stan_lpdf" class="classattr">
+                                        <input id="Prior.stan_lpdf-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">stan_lpdf</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">variable</span><span class="p">:</span> <span class="nb">str</span></span><span class="return-annotation">) -> <span class="nb">str</span>:</span></span>
+
+                <label class="view-source-button" for="Prior.stan_lpdf-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#Prior.stan_lpdf"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Prior.stan_lpdf-16"><a href="#Prior.stan_lpdf-16"><span class="linenos">16</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">stan_lpdf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">variable</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="Prior.stan_lpdf-17"><a href="#Prior.stan_lpdf-17"><span class="linenos">17</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">distribution</span> <span class="o">==</span> <span class="s2">&quot;normal&quot;</span><span class="p">:</span>
+</span><span id="Prior.stan_lpdf-18"><a href="#Prior.stan_lpdf-18"><span class="linenos">18</span></a>            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">variable</span><span class="si">}</span><span class="s2"> ~ normal(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">location</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="si">}</span><span class="s2">);&quot;</span>
+</span><span id="Prior.stan_lpdf-19"><a href="#Prior.stan_lpdf-19"><span class="linenos">19</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">distribution</span> <span class="o">==</span> <span class="s2">&quot;student_t&quot;</span><span class="p">:</span>
+</span><span id="Prior.stan_lpdf-20"><a href="#Prior.stan_lpdf-20"><span class="linenos">20</span></a>            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">variable</span><span class="si">}</span><span class="s2"> ~ student_t(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">df</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">location</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="si">}</span><span class="s2">);&quot;</span>
+</span><span id="Prior.stan_lpdf-21"><a href="#Prior.stan_lpdf-21"><span class="linenos">21</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">distribution</span> <span class="o">==</span> <span class="s2">&quot;cauchy&quot;</span><span class="p">:</span>
+</span><span id="Prior.stan_lpdf-22"><a href="#Prior.stan_lpdf-22"><span class="linenos">22</span></a>            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">variable</span><span class="si">}</span><span class="s2"> ~ cauchy(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">location</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="si">}</span><span class="s2">);&quot;</span>
+</span><span id="Prior.stan_lpdf-23"><a href="#Prior.stan_lpdf-23"><span class="linenos">23</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">distribution</span> <span class="o">==</span> <span class="s2">&quot;exponential&quot;</span><span class="p">:</span>
+</span><span id="Prior.stan_lpdf-24"><a href="#Prior.stan_lpdf-24"><span class="linenos">24</span></a>            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">variable</span><span class="si">}</span><span class="s2"> ~ exponential(</span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="si">}</span><span class="s2">);&quot;</span>
+</span><span id="Prior.stan_lpdf-25"><a href="#Prior.stan_lpdf-25"><span class="linenos">25</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported prior distribution: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">distribution</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                </section>
+                <section id="bernoulli">
+                            <input id="bernoulli-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">bernoulli</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">link</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;logit&#39;</span></span><span class="return-annotation">) -> <span class="n"><a href="#Family">Family</a></span>:</span></span>
+
+                <label class="view-source-button" for="bernoulli-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#bernoulli"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="bernoulli-25"><a href="#bernoulli-25"><span class="linenos">25</span></a><span class="k">def</span><span class="w"> </span><span class="nf">bernoulli</span><span class="p">(</span><span class="n">link</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;logit&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Family</span><span class="p">:</span>
+</span><span id="bernoulli-26"><a href="#bernoulli-26"><span class="linenos">26</span></a>    <span class="k">if</span> <span class="n">link</span> <span class="o">!=</span> <span class="s2">&quot;logit&quot;</span><span class="p">:</span>
+</span><span id="bernoulli-27"><a href="#bernoulli-27"><span class="linenos">27</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;bernoulli currently supports only the logit link&quot;</span><span class="p">)</span>
+</span><span id="bernoulli-28"><a href="#bernoulli-28"><span class="linenos">28</span></a>    <span class="k">return</span> <span class="n">Family</span><span class="p">(</span><span class="s2">&quot;bernoulli&quot;</span><span class="p">,</span> <span class="n">link</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                </section>
+                <section id="binomial">
+                            <input id="binomial-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">binomial</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">link</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;logit&#39;</span></span><span class="return-annotation">) -> <span class="n"><a href="#Family">Family</a></span>:</span></span>
+
+                <label class="view-source-button" for="binomial-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#binomial"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="binomial-37"><a href="#binomial-37"><span class="linenos">37</span></a><span class="k">def</span><span class="w"> </span><span class="nf">binomial</span><span class="p">(</span><span class="n">link</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;logit&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Family</span><span class="p">:</span>
+</span><span id="binomial-38"><a href="#binomial-38"><span class="linenos">38</span></a>    <span class="k">if</span> <span class="n">link</span> <span class="o">!=</span> <span class="s2">&quot;logit&quot;</span><span class="p">:</span>
+</span><span id="binomial-39"><a href="#binomial-39"><span class="linenos">39</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;binomial currently supports only the logit link&quot;</span><span class="p">)</span>
+</span><span id="binomial-40"><a href="#binomial-40"><span class="linenos">40</span></a>    <span class="k">return</span> <span class="n">Family</span><span class="p">(</span><span class="s2">&quot;binomial&quot;</span><span class="p">,</span> <span class="n">link</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                </section>
+                <section id="cauchy">
+                            <input id="cauchy-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">cauchy</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">location</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>, </span><span class="param"><span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.5</span></span><span class="return-annotation">) -> <span class="n"><a href="#Prior">Prior</a></span>:</span></span>
+
+                <label class="view-source-button" for="cauchy-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#cauchy"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="cauchy-36"><a href="#cauchy-36"><span class="linenos">36</span></a><span class="k">def</span><span class="w"> </span><span class="nf">cauchy</span><span class="p">(</span><span class="n">location</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Prior</span><span class="p">:</span>
+</span><span id="cauchy-37"><a href="#cauchy-37"><span class="linenos">37</span></a>    <span class="k">return</span> <span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;cauchy&quot;</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                </section>
+                <section id="exponential">
+                            <input id="exponential-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">exponential</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span></span><span class="return-annotation">) -> <span class="n"><a href="#Prior">Prior</a></span>:</span></span>
+
+                <label class="view-source-button" for="exponential-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#exponential"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="exponential-40"><a href="#exponential-40"><span class="linenos">40</span></a><span class="k">def</span><span class="w"> </span><span class="nf">exponential</span><span class="p">(</span><span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Prior</span><span class="p">:</span>
+</span><span id="exponential-41"><a href="#exponential-41"><span class="linenos">41</span></a>    <span class="k">return</span> <span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;exponential&quot;</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                </section>
+                <section id="gaussian">
+                            <input id="gaussian-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">gaussian</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">link</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;identity&#39;</span></span><span class="return-annotation">) -> <span class="n"><a href="#Family">Family</a></span>:</span></span>
+
+                <label class="view-source-button" for="gaussian-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#gaussian"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="gaussian-19"><a href="#gaussian-19"><span class="linenos">19</span></a><span class="k">def</span><span class="w"> </span><span class="nf">gaussian</span><span class="p">(</span><span class="n">link</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;identity&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Family</span><span class="p">:</span>
+</span><span id="gaussian-20"><a href="#gaussian-20"><span class="linenos">20</span></a>    <span class="k">if</span> <span class="n">link</span> <span class="o">!=</span> <span class="s2">&quot;identity&quot;</span><span class="p">:</span>
+</span><span id="gaussian-21"><a href="#gaussian-21"><span class="linenos">21</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;gaussian currently supports only the identity link&quot;</span><span class="p">)</span>
+</span><span id="gaussian-22"><a href="#gaussian-22"><span class="linenos">22</span></a>    <span class="k">return</span> <span class="n">Family</span><span class="p">(</span><span class="s2">&quot;gaussian&quot;</span><span class="p">,</span> <span class="n">link</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                </section>
+                <section id="normal">
+                            <input id="normal-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">normal</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">location</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>, </span><span class="param"><span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span></span><span class="return-annotation">) -> <span class="n"><a href="#Prior">Prior</a></span>:</span></span>
+
+                <label class="view-source-button" for="normal-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#normal"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="normal-28"><a href="#normal-28"><span class="linenos">28</span></a><span class="k">def</span><span class="w"> </span><span class="nf">normal</span><span class="p">(</span><span class="n">location</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Prior</span><span class="p">:</span>
+</span><span id="normal-29"><a href="#normal-29"><span class="linenos">29</span></a>    <span class="k">return</span> <span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                </section>
+                <section id="poisson">
+                            <input id="poisson-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">poisson</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">link</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;log&#39;</span></span><span class="return-annotation">) -> <span class="n"><a href="#Family">Family</a></span>:</span></span>
+
+                <label class="view-source-button" for="poisson-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#poisson"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="poisson-31"><a href="#poisson-31"><span class="linenos">31</span></a><span class="k">def</span><span class="w"> </span><span class="nf">poisson</span><span class="p">(</span><span class="n">link</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;log&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Family</span><span class="p">:</span>
+</span><span id="poisson-32"><a href="#poisson-32"><span class="linenos">32</span></a>    <span class="k">if</span> <span class="n">link</span> <span class="o">!=</span> <span class="s2">&quot;log&quot;</span><span class="p">:</span>
+</span><span id="poisson-33"><a href="#poisson-33"><span class="linenos">33</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;poisson currently supports only the log link&quot;</span><span class="p">)</span>
+</span><span id="poisson-34"><a href="#poisson-34"><span class="linenos">34</span></a>    <span class="k">return</span> <span class="n">Family</span><span class="p">(</span><span class="s2">&quot;poisson&quot;</span><span class="p">,</span> <span class="n">link</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                </section>
+                <section id="stan_glm">
+                            <input id="stan_glm-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">stan_glm</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="n">formula</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">data</span><span class="p">:</span> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span>,</span><span class="param">	<span class="o">*</span>,</span><span class="param">	<span class="n">family</span><span class="p">:</span> <span class="n"><a href="#Family">Family</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">prior</span><span class="p">:</span> <span class="n"><a href="#Prior">Prior</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">prior_intercept</span><span class="p">:</span> <span class="n"><a href="#Prior">Prior</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">prior_aux</span><span class="p">:</span> <span class="n"><a href="#Prior">Prior</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">trials</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="nb">compile</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>,</span><span class="param">	<span class="o">**</span><span class="n">sample_kwargs</span></span><span class="return-annotation">) -> <span class="n"><a href="#BayesGLMFit">BayesGLMFit</a></span> <span class="o">|</span> <span class="n">cmdstanpy</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">CmdStanModel</span>:</span></span>
+
+                <label class="view-source-button" for="stan_glm-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#stan_glm"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="stan_glm-45"><a href="#stan_glm-45"><span class="linenos"> 45</span></a><span class="k">def</span><span class="w"> </span><span class="nf">stan_glm</span><span class="p">(</span>
+</span><span id="stan_glm-46"><a href="#stan_glm-46"><span class="linenos"> 46</span></a>    <span class="n">formula</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="stan_glm-47"><a href="#stan_glm-47"><span class="linenos"> 47</span></a>    <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+</span><span id="stan_glm-48"><a href="#stan_glm-48"><span class="linenos"> 48</span></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="stan_glm-49"><a href="#stan_glm-49"><span class="linenos"> 49</span></a>    <span class="n">family</span><span class="p">:</span> <span class="n">Family</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="stan_glm-50"><a href="#stan_glm-50"><span class="linenos"> 50</span></a>    <span class="n">prior</span><span class="p">:</span> <span class="n">Prior</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="stan_glm-51"><a href="#stan_glm-51"><span class="linenos"> 51</span></a>    <span class="n">prior_intercept</span><span class="p">:</span> <span class="n">Prior</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="stan_glm-52"><a href="#stan_glm-52"><span class="linenos"> 52</span></a>    <span class="n">prior_aux</span><span class="p">:</span> <span class="n">Prior</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="stan_glm-53"><a href="#stan_glm-53"><span class="linenos"> 53</span></a>    <span class="n">trials</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="stan_glm-54"><a href="#stan_glm-54"><span class="linenos"> 54</span></a>    <span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="stan_glm-55"><a href="#stan_glm-55"><span class="linenos"> 55</span></a>    <span class="nb">compile</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="stan_glm-56"><a href="#stan_glm-56"><span class="linenos"> 56</span></a>    <span class="o">**</span><span class="n">sample_kwargs</span><span class="p">,</span>
+</span><span id="stan_glm-57"><a href="#stan_glm-57"><span class="linenos"> 57</span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BayesGLMFit</span> <span class="o">|</span> <span class="n">CmdStanModel</span><span class="p">:</span>
+</span><span id="stan_glm-58"><a href="#stan_glm-58"><span class="linenos"> 58</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Fit a Bayesian GLM from a Formulaic formula.</span>
+</span><span id="stan_glm-59"><a href="#stan_glm-59"><span class="linenos"> 59</span></a>
+</span><span id="stan_glm-60"><a href="#stan_glm-60"><span class="linenos"> 60</span></a><span class="sd">    Parameters mirror the common `rstanarm::stan_glm()` path: a formula,</span>
+</span><span id="stan_glm-61"><a href="#stan_glm-61"><span class="linenos"> 61</span></a><span class="sd">    a data frame, a likelihood family, weakly informative priors, and</span>
+</span><span id="stan_glm-62"><a href="#stan_glm-62"><span class="linenos"> 62</span></a><span class="sd">    CmdStanPy sampling keyword arguments.</span>
+</span><span id="stan_glm-63"><a href="#stan_glm-63"><span class="linenos"> 63</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="stan_glm-64"><a href="#stan_glm-64"><span class="linenos"> 64</span></a>
+</span><span id="stan_glm-65"><a href="#stan_glm-65"><span class="linenos"> 65</span></a>    <span class="n">family</span> <span class="o">=</span> <span class="n">family</span> <span class="ow">or</span> <span class="n">gaussian</span><span class="p">()</span>
+</span><span id="stan_glm-66"><a href="#stan_glm-66"><span class="linenos"> 66</span></a>    <span class="n">matrices</span> <span class="o">=</span> <span class="n">model_matrix</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="s2">&quot;pandas&quot;</span><span class="p">)</span>
+</span><span id="stan_glm-67"><a href="#stan_glm-67"><span class="linenos"> 67</span></a>    <span class="n">y</span> <span class="o">=</span> <span class="n">matrices</span><span class="o">.</span><span class="n">lhs</span>
+</span><span id="stan_glm-68"><a href="#stan_glm-68"><span class="linenos"> 68</span></a>    <span class="n">x</span> <span class="o">=</span> <span class="n">_drop_intercept</span><span class="p">(</span><span class="n">matrices</span><span class="o">.</span><span class="n">rhs</span><span class="p">)</span>
+</span><span id="stan_glm-69"><a href="#stan_glm-69"><span class="linenos"> 69</span></a>    <span class="n">response</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="stan_glm-70"><a href="#stan_glm-70"><span class="linenos"> 70</span></a>    <span class="n">y_arr</span> <span class="o">=</span> <span class="n">_coerce_y</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">family</span><span class="p">)</span>
+</span><span id="stan_glm-71"><a href="#stan_glm-71"><span class="linenos"> 71</span></a>    <span class="n">x_arr</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+</span><span id="stan_glm-72"><a href="#stan_glm-72"><span class="linenos"> 72</span></a>    <span class="n">columns</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+</span><span id="stan_glm-73"><a href="#stan_glm-73"><span class="linenos"> 73</span></a>
+</span><span id="stan_glm-74"><a href="#stan_glm-74"><span class="linenos"> 74</span></a>    <span class="n">stan_data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="stan_glm-75"><a href="#stan_glm-75"><span class="linenos"> 75</span></a>        <span class="s2">&quot;N&quot;</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">x_arr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+</span><span id="stan_glm-76"><a href="#stan_glm-76"><span class="linenos"> 76</span></a>        <span class="s2">&quot;K&quot;</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">x_arr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+</span><span id="stan_glm-77"><a href="#stan_glm-77"><span class="linenos"> 77</span></a>        <span class="s2">&quot;X&quot;</span><span class="p">:</span> <span class="n">x_arr</span><span class="p">,</span>
+</span><span id="stan_glm-78"><a href="#stan_glm-78"><span class="linenos"> 78</span></a>        <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">y_arr</span><span class="p">,</span>
+</span><span id="stan_glm-79"><a href="#stan_glm-79"><span class="linenos"> 79</span></a>    <span class="p">}</span>
+</span><span id="stan_glm-80"><a href="#stan_glm-80"><span class="linenos"> 80</span></a>    <span class="k">if</span> <span class="n">family</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;binomial&quot;</span><span class="p">:</span>
+</span><span id="stan_glm-81"><a href="#stan_glm-81"><span class="linenos"> 81</span></a>        <span class="k">if</span> <span class="n">trials</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="stan_glm-82"><a href="#stan_glm-82"><span class="linenos"> 82</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;binomial models require a trials column name or array&quot;</span><span class="p">)</span>
+</span><span id="stan_glm-83"><a href="#stan_glm-83"><span class="linenos"> 83</span></a>        <span class="n">trial_values</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">trials</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">trials</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">trials</span><span class="p">)</span>
+</span><span id="stan_glm-84"><a href="#stan_glm-84"><span class="linenos"> 84</span></a>        <span class="n">stan_data</span><span class="p">[</span><span class="s2">&quot;trials&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">trial_values</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+</span><span id="stan_glm-85"><a href="#stan_glm-85"><span class="linenos"> 85</span></a>
+</span><span id="stan_glm-86"><a href="#stan_glm-86"><span class="linenos"> 86</span></a>    <span class="n">code</span> <span class="o">=</span> <span class="n">model_code</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">prior</span><span class="o">=</span><span class="n">prior</span><span class="p">,</span> <span class="n">prior_intercept</span><span class="o">=</span><span class="n">prior_intercept</span><span class="p">,</span> <span class="n">prior_aux</span><span class="o">=</span><span class="n">prior_aux</span><span class="p">)</span>
+</span><span id="stan_glm-87"><a href="#stan_glm-87"><span class="linenos"> 87</span></a>    <span class="n">stan_file</span> <span class="o">=</span> <span class="n">write_model_cache</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">cache_dir</span><span class="o">=</span><span class="n">cache_dir</span><span class="p">)</span>
+</span><span id="stan_glm-88"><a href="#stan_glm-88"><span class="linenos"> 88</span></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">CmdStanModel</span><span class="p">(</span><span class="n">stan_file</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">stan_file</span><span class="p">),</span> <span class="nb">compile</span><span class="o">=</span><span class="nb">compile</span><span class="p">)</span>
+</span><span id="stan_glm-89"><a href="#stan_glm-89"><span class="linenos"> 89</span></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">sample_kwargs</span><span class="p">:</span>
+</span><span id="stan_glm-90"><a href="#stan_glm-90"><span class="linenos"> 90</span></a>        <span class="k">return</span> <span class="n">model</span>
+</span><span id="stan_glm-91"><a href="#stan_glm-91"><span class="linenos"> 91</span></a>
+</span><span id="stan_glm-92"><a href="#stan_glm-92"><span class="linenos"> 92</span></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">stan_data</span><span class="p">,</span> <span class="o">**</span><span class="n">sample_kwargs</span><span class="p">)</span>
+</span><span id="stan_glm-93"><a href="#stan_glm-93"><span class="linenos"> 93</span></a>    <span class="k">return</span> <span class="n">BayesGLMFit</span><span class="p">(</span>
+</span><span id="stan_glm-94"><a href="#stan_glm-94"><span class="linenos"> 94</span></a>        <span class="n">formula</span><span class="o">=</span><span class="n">formula</span><span class="p">,</span>
+</span><span id="stan_glm-95"><a href="#stan_glm-95"><span class="linenos"> 95</span></a>        <span class="n">family</span><span class="o">=</span><span class="n">family</span><span class="p">,</span>
+</span><span id="stan_glm-96"><a href="#stan_glm-96"><span class="linenos"> 96</span></a>        <span class="n">result</span><span class="o">=</span><span class="n">result</span><span class="p">,</span>
+</span><span id="stan_glm-97"><a href="#stan_glm-97"><span class="linenos"> 97</span></a>        <span class="n">model_spec</span><span class="o">=</span><span class="n">matrices</span><span class="o">.</span><span class="n">rhs</span><span class="o">.</span><span class="n">model_spec</span><span class="p">,</span>
+</span><span id="stan_glm-98"><a href="#stan_glm-98"><span class="linenos"> 98</span></a>        <span class="n">response_name</span><span class="o">=</span><span class="n">response</span><span class="p">,</span>
+</span><span id="stan_glm-99"><a href="#stan_glm-99"><span class="linenos"> 99</span></a>        <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">,</span>
+</span><span id="stan_glm-100"><a href="#stan_glm-100"><span class="linenos">100</span></a>    <span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Fit a Bayesian GLM from a Formulaic formula.</p>
+
+<p>Parameters mirror the common <code>rstanarm::stan_glm()</code> path: a formula,
+a data frame, a likelihood family, weakly informative priors, and
+CmdStanPy sampling keyword arguments.</p>
+</div>
+
+
+                </section>
+                <section id="student_t">
+                            <input id="student_t-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">student_t</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="n">df</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span>,</span><span class="param">	<span class="n">location</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>,</span><span class="param">	<span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.5</span></span><span class="return-annotation">) -> <span class="n"><a href="#Prior">Prior</a></span>:</span></span>
+
+                <label class="view-source-button" for="student_t-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#student_t"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="student_t-32"><a href="#student_t-32"><span class="linenos">32</span></a><span class="k">def</span><span class="w"> </span><span class="nf">student_t</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Prior</span><span class="p">:</span>
+</span><span id="student_t-33"><a href="#student_t-33"><span class="linenos">33</span></a>    <span class="k">return</span> <span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;student_t&quot;</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">df</span><span class="o">=</span><span class="n">df</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                </section>
+    </main>
+</body>
+</html>
