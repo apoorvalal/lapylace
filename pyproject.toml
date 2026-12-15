@@ -1,7 +1,7 @@
 [project]
 name = "lapylace"
 version = "0.1.0"
-description = "Formula-first Bayesian regression for Python, backed by CmdStanPy."
+description = "Bayesian GLMs with CmdStanPy and empirical Bayes estimation for noisy means."
 readme = "README.md"
 authors = [
     { name = "Apoorva Lal", email = "lal.apoorva@gmail.com" }
@@ -13,6 +13,8 @@ dependencies = [
     "formulaic>=1.2.2",
     "numpy>=1.26",
     "pandas>=2.0",
+    "scipy>=1.12",
+    "ujson>=5.10",
 ]
 
 [build-system]
