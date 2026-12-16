@@ -15,10 +15,23 @@ def model_code(
     *,
     generated_quantities: bool = True,
     intercept: bool = True,
+    grouped: bool = False,
+    has_offset: bool = False,
+    prior_group: Prior | None = None,
 ) -> str:
     prior = prior or normal(0, 2.5)
     prior_intercept = prior_intercept or normal(0, 5)
-    prior_aux = prior_aux or normal(0, 2.5)
+    if has_offset and family.name not in {"poisson", "nb2"}:
+        raise ValueError("Offsets require poisson or nb2")
+    if family.name == "ordered_logit":
+        intercept = False
+
+    baseline = "alpha"
+    if grouped:
+        baseline += " + group_sd * z_group[group_id]"
+    if has_offset:
+        baseline += " + log_offset"
+    eta = f"{baseline} + X * beta"
 
     transformed_data = ""
     if family.name == "gaussian":
@@ -42,13 +55,17 @@ transformed data {
   }"""
         log_lik = "log_lik[n] = normal_lpdf(y[n] | eta[n], sigma);"
         y_rep = "y_rep[n] = normal_rng(eta[n], sigma);"
-        aux_prior = prior_aux.stan_lpdf("sigma")
+        if grouped:
+            # Static QR cannot absorb the changing group deviations.
+            transformed_data = ""
+            likelihood = f"y ~ normal_id_glm(X, {baseline}, beta, sigma);"
+        aux_prior = (prior_aux or normal(0, 2.5)).stan_lpdf("sigma")
         y_rep_decl = "array[N] real y_rep;"
     elif family.name == "bernoulli":
         y_decl = "array[N] int<lower=0, upper=1> y;"
         extra_data = ""
         aux_param = ""
-        likelihood = "y ~ bernoulli_logit_glm(X, alpha, beta);"
+        likelihood = f"y ~ bernoulli_logit_glm(X, {baseline}, beta);"
         log_lik = "log_lik[n] = bernoulli_logit_lpmf(y[n] | eta[n]);"
         y_rep = "y_rep[n] = bernoulli_logit_rng(eta[n]);"
         aux_prior = ""
@@ -57,22 +74,48 @@ transformed data {
         y_decl = "array[N] int<lower=0> y;"
         extra_data = ""
         aux_param = ""
-        likelihood = "y ~ poisson_log_glm(X, alpha, beta);"
+        likelihood = f"y ~ poisson_log_glm(X, {baseline}, beta);"
         log_lik = "log_lik[n] = poisson_log_lpmf(y[n] | eta[n]);"
         y_rep = "y_rep[n] = poisson_log_rng(eta[n]);"
         aux_prior = ""
+        y_rep_decl = "array[N] int y_rep;"
+    elif family.name == "nb2":
+        y_decl = "array[N] int<lower=0> y;"
+        extra_data = ""
+        aux_param = "real<lower=0> phi;"
+        aux_prior = (prior_aux or normal(0, 5)).stan_lpdf("phi")
+        likelihood = f"y ~ neg_binomial_2_log_glm(X, {baseline}, beta, phi);"
+        log_lik = "log_lik[n] = neg_binomial_2_log_lpmf(y[n] | eta[n], phi);"
+        y_rep = "y_rep[n] = neg_binomial_2_log_rng(eta[n], phi);"
+        y_rep_decl = "array[N] int y_rep;"
+    elif family.name == "ordered_logit":
+        y_decl = "int<lower=2> C; array[N] int<lower=1, upper=C> y;"
+        extra_data = ""
+        aux_param = "ordered[C - 1] cutpoints;"
+        aux_prior = "cutpoints ~ normal(0, 5);"
+        likelihood = f"y ~ ordered_logistic({eta}, cutpoints);"
+        log_lik = "log_lik[n] = ordered_logistic_lpmf(y[n] | eta[n], cutpoints);"
+        y_rep = "y_rep[n] = ordered_logistic_rng(eta[n], cutpoints);"
         y_rep_decl = "array[N] int y_rep;"
     elif family.name == "binomial":
         y_decl = "array[N] int<lower=0> y;"
         extra_data = "array[N] int<lower=0> trials;"
         aux_param = ""
-        likelihood = "y ~ binomial_logit(trials, alpha + X * beta);"
+        likelihood = f"y ~ binomial_logit(trials, {eta});"
         log_lik = "log_lik[n] = binomial_logit_lpmf(y[n] | trials[n], eta[n]);"
         y_rep = "y_rep[n] = binomial_rng(trials[n], inv_logit(eta[n]));"
         aux_prior = ""
         y_rep_decl = "array[N] int y_rep;"
     else:
         raise ValueError(f"Unsupported family: {family.name}")
+
+    if has_offset:
+        extra_data += "vector[N] log_offset;"
+    if grouped:
+        extra_data += "\n  int<lower=1> J; array[N] int<lower=1, upper=J> group_id;"
+        aux_param += "\n  real<lower=0> group_sd; vector[J] z_group;"
+        aux_prior += "\n  z_group ~ std_normal();\n  "
+        aux_prior += (prior_group or normal(0, 1)).stan_lpdf("group_sd")
 
     fixed_alpha = "" if intercept else "\ntransformed parameters { real alpha = 0.0; }"
     code = f"""
@@ -102,7 +145,7 @@ generated quantities {{
   vector[N] log_lik;
   {y_rep_decl}
   {{
-    vector[N] eta = alpha + X * beta;
+    vector[N] eta = {eta};
     for (n in 1:N) {{
       {log_lik}
       {y_rep}

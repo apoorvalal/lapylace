@@ -2,7 +2,7 @@
 
 from importlib import import_module
 
-from .families import Family, bernoulli, binomial, gaussian, poisson
+from .families import Family, bernoulli, binomial, gaussian, nb2, ordered_logit, poisson
 from .fit import BayesGLMFit
 from .glm import stan_glm
 from .priors import Prior, cauchy, exponential, normal, student_t
@@ -23,7 +23,9 @@ __all__ = [
     "cauchy",
     "exponential",
     "gaussian",
+    "nb2",
     "normal",
+    "ordered_logit",
     "poisson",
     "stan_glm",
     "student_t",
