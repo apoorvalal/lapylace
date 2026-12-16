@@ -8,6 +8,18 @@ while keeping CmdStanPy as the inference backend.
 The package is intended to support examples in *Applied Bayesian Computing in
 Python* without forcing each page to write bespoke Stan code.
 
+## Worked examples
+
+| Guide | Run from the repository root |
+| --- | --- |
+| [Estimate response times, success probabilities, counts and ordered ratings](docs/glm.md) | [`uv run python examples/glms.py`](examples/glms.py) |
+| [Estimate partially pooled city rates and predict a held-out city](docs/fit.md) | [`uv run python examples/city_rates.py`](examples/city_rates.py) |
+
+Both scripts generate synthetic data and run four CmdStan chains. For
+the local HTML guides and API reference, run
+`uv run --locked --with pdoc python docs/build.py` and open
+`build/docs/index.html`. MathJax loads from a CDN.
+
 ## Features
 
 - Formula parsing through Formulaic.
@@ -59,20 +71,27 @@ python -m pip install -e .
 
 ## Quick Start
 
+Estimate on-time probability as a function of workload using the
+synthetic teams from the [GLM example](examples/glms.py). Run from
+the repository root.
+
 ```python
 import lapylace as lp
+from examples.glms import synthetic_data
 
+teams = synthetic_data()
 fit = lp.stan_glm(
-    "switch ~ dist100 + arsenic",
-    data=wells,
+    "on_time ~ load",
+    data=teams,
     family=lp.bernoulli(),
     prior=lp.normal(0, 2.5),
     chains=4,
+    seed=12,
     iter_sampling=1000,
 )
 
-print(fit.summary())
-pred = fit.posterior_predict(wells.head())
+print(fit.summary(["alpha", "beta"]))
+print(fit.posterior_epred(teams.head()).mean(axis=0))
 loo = fit.loo()
 ```
 
