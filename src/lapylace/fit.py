@@ -146,8 +146,17 @@ class BayesGLMFit:
             from scipy.special import expit
 
             cuts = self.result.stan_variable("cutpoints")
-            cdf = expit(cuts[:, None, :] - eta[:, :, None])
-            return np.diff(cdf, axis=-1, prepend=0.0, append=1.0)
+            shifted = cuts[:, None, :] - eta[..., None]
+            probs = np.empty((*eta.shape, cuts.shape[1] + 1))
+            probs[..., 0] = expit(shifted[..., 0])
+            probs[..., -1] = expit(-shifted[..., -1])
+            # Factor adjacent CDF differences to avoid cancellation in the tails.
+            # Compute widths before shifting so nearby cuts remain distinct.
+            widths = -np.expm1(-np.diff(cuts, axis=1))
+            probs[..., 1:-1] = (
+                expit(shifted[..., 1:]) * expit(-shifted[..., :-1]) * widths[:, None, :]
+            )
+            return probs
         raise ValueError(f"Unsupported family: {self.family.name}")
 
     def posterior_predict(

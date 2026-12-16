@@ -1,6 +1,9 @@
+from decimal import Decimal, localcontext
+
 import numpy as np
 import pandas as pd
 import pytest
+from formulaic import model_matrix
 
 import lapylace as lp
 import lapylace.glm as glm
@@ -38,6 +41,31 @@ def test_ordered_location():
         lp.stan_glm("y ~ 0 + x", df, family=lp.ordered_logit(), compile=False)
     with pytest.raises(ValueError, match="alpha"):
         lp.stan_glm("y ~ x", df, family=lp.ordered_logit(), prior_intercept=lp.normal())
+
+
+def test_ordered_logit_tail_probabilities():
+    cuts = np.array([[-1.0, 0.0, 1.0], [0.0, 1e-16, 1.0]])
+
+    class Draws:
+        def stan_variable(self, name):
+            return {"alpha": np.zeros(2), "beta": np.ones((2, 1)), "cutpoints": cuts}[name]
+
+    data = pd.DataFrame({"x": [-40, 40]})
+    spec = model_matrix("~ x", data).model_spec
+    fit = lp.BayesGLMFit("y ~ x", lp.ordered_logit(), Draws(), spec, "y", ["x"], categories=4)
+    probs = fit.posterior_epred(data)
+
+    # Evaluate the original CDF differences with enough precision for tiny bins.
+    with localcontext() as ctx:
+        ctx.prec = 70
+        for i, row in enumerate(cuts):
+            for j, eta in enumerate(data.x):
+                cdf = [Decimal(0)]
+                cdf.extend(1 / (1 + (eta - Decimal(c)).exp()) for c in row)
+                cdf.append(Decimal(1))
+                expected = [float(b - a) for a, b in zip(cdf, cdf[1:])]
+                assert np.all(probs[i, j] > 0)
+                np.testing.assert_allclose(probs[i, j], expected, rtol=1e-14, atol=0)
 
 
 def test_extra_inputs_follow_retained_rows(monkeypatch, tmp_path):
