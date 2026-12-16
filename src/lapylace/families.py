@@ -37,3 +37,15 @@ def binomial(link: str = "logit") -> Family:
     if link != "logit":
         raise ValueError("binomial currently supports only the logit link")
     return Family("binomial", link)
+
+
+def nb2(link: str = "log") -> Family:
+    """Negative binomial counts with Var(Y) = mu + mu**2 / phi."""
+    if link != "log":
+        raise ValueError("nb2 currently supports only the log link")
+    return Family("nb2", link)
+
+
+def ordered_logit() -> Family:
+    """Cumulative logit for consecutive integer labels 1 through C."""
+    return Family("ordered_logit", "logit")

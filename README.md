@@ -8,13 +8,27 @@ while keeping CmdStanPy as the inference backend.
 The package is intended to support examples in *Applied Bayesian Computing in
 Python* without forcing each page to write bespoke Stan code.
 
+## Worked examples
+
+| Guide | Run from the repository root |
+| --- | --- |
+| [Estimate response times, success probabilities, counts and ordered ratings](docs/glm.md) | [`uv run python examples/glms.py`](examples/glms.py) |
+| [Estimate partially pooled city rates and predict a held-out city](docs/fit.md) | [`uv run python examples/city_rates.py`](examples/city_rates.py) |
+
+Both scripts generate synthetic data and run four CmdStan chains. For
+the local HTML guides and API reference, run
+`uv run --locked --with pdoc python docs/build.py` and open
+`build/docs/index.html`. MathJax loads from a CDN.
+
 ## Features
 
 - Formula parsing through Formulaic.
 - Gaussian regression with identity link.
 - Bernoulli regression with logit link.
-- Poisson regression with log link.
+- Poisson and NB2 regression with log link and optional exposure.
 - Grouped binomial regression with logit link.
+- Ordered logit with learned cutpoints.
+- Partial pooling with one noncentered varying intercept.
 - Weakly informative normal, Student-t, Cauchy, and exponential priors.
 - Generated Stan code cached locally and sampled through CmdStanPy.
 - Posterior summaries, posterior predictions, expected predictions, and
@@ -32,6 +46,7 @@ Runtime dependencies are:
 - Formulaic
 - NumPy
 - pandas
+- SciPy and ujson
 
 CmdStanPy also needs a working CmdStan installation before you can sample
 models. If CmdStan is not installed yet, run:
@@ -56,20 +71,27 @@ python -m pip install -e .
 
 ## Quick Start
 
+Estimate on-time probability as a function of workload using the
+synthetic teams from the [GLM example](examples/glms.py). Run from
+the repository root.
+
 ```python
 import lapylace as lp
+from examples.glms import synthetic_data
 
+teams = synthetic_data()
 fit = lp.stan_glm(
-    "switch ~ dist100 + arsenic",
-    data=wells,
+    "on_time ~ load",
+    data=teams,
     family=lp.bernoulli(),
     prior=lp.normal(0, 2.5),
     chains=4,
+    seed=12,
     iter_sampling=1000,
 )
 
-print(fit.summary())
-pred = fit.posterior_predict(wells.head())
+print(fit.summary(["alpha", "beta"]))
+print(fit.posterior_epred(teams.head()).mean(axis=0))
 loo = fit.loo()
 ```
 
@@ -110,19 +132,41 @@ fit = lp.stan_glm(
 )
 ```
 
-### Poisson
+### Poisson and negative binomial counts
 
-Use `lp.poisson()` for nonnegative count outcomes.
+Use `lp.poisson()` for counts with conditional mean and variance $\mu_i$.
+Use `lp.nb2()` for overdispersed counts with conditional variance
+$\mu_i + \mu_i^2 / \phi$. Larger $\phi$ means less overdispersion.
+The positive parameter `phi` has a half-normal prior with scale 5 by
+default. Set `prior_aux` to change it.
 
 ```python
 fit = lp.stan_glm(
-    "claims ~ exposure + age",
+    "claims ~ age",
     data=df,
-    family=lp.poisson(),
+    family=lp.nb2(),
+    exposure="person_years",
+    prior_aux=lp.exponential(scale=5),
     chains=4,
     iter_sampling=1000,
 )
+means = fit.posterior_epred(df.head())
+replicates = fit.posterior_predict(df.head())
 ```
+
+For either count family, the linear predictor is
+$\eta_i = \alpha + x_i^\top\beta + \log E_i$ and $\mu_i=\exp(\eta_i)$.
+Doubling exposure doubles the expected count at fixed effects. Pass one
+of `exposure=` (positive $E_i$) or `offset=` (finite log exposure).
+Each accepts a column name or a positional vector with one value per
+original row. Leave the exposure out of the formula unless a separate
+estimated slope is intentional.
+
+`linear_predictor`, `posterior_epred` and `posterior_predict` reuse the
+named column in new data. Pass either keyword explicitly to override it.
+With an array at fit time, supply a new offset or exposure on every
+prediction call. Missing required values raise an error. Use exposure
+of one for rates. Grouped and offset predictions require complete covariate rows.
 
 ### Grouped Binomial
 
@@ -140,29 +184,91 @@ fit = lp.stan_glm(
 )
 ```
 
+### Ordered logit
+
+Encode the response as consecutive integers from 1 (lowest) to $C$
+(highest). The fit infers $C$ from the retained rows, which must include
+every label and at least two categories. Keep the usual formula intercept
+for reference coding of categorical predictors. For identification, the
+global `alpha` is fixed at zero and the design must have full rank without
+a constant. The $C-1$ strictly increasing `cutpoints` have independent
+normal priors with scale 5 conditioned on their order.
+
+$$
+P(Y_i \le k) = \operatorname{logit}^{-1}(c_k - \eta_i),
+\qquad P(Y_i=k) = P(Y_i \le k) - P(Y_i \le k-1).
+$$
+
+The boundary cumulative probabilities are zero and one.
+
+```python
+fit = lp.stan_glm("rating ~ age", df, family=lp.ordered_logit(), chains=4)
+prob = fit.posterior_epred(df.head())   # draws x rows x C
+lowest = prob[:, :, 0]                  # probability of label 1
+labels = fit.posterior_predict(df.head())  # draws x rows, labels 1 through C
+```
+
+### Partial pooling across cities
+
+Run `uv run python examples/city_rates.py` with CmdStan installed.
+The [self-contained example](examples/city_rates.py) generates synthetic
+event counts $y_j$ from binomials with different city populations $n_j$.
+It compares three estimates of each city's event probability.
+
+1. **Unpooled** uses $y_j/n_j$. Small denominators can produce extreme rates.
+2. **Beta-binomial empirical Bayes** estimates positive beta shapes $a,b$
+   by maximizing the marginal log likelihood below. The posterior mean
+   $(y_j+a)/(n_j+a+b)$ pulls small cities toward $a/(a+b)$. Plugging in
+   the shapes ignores uncertainty in their estimation.
+3. **Full Bayes** models log odds as $\alpha + \tau z_j$ with independent
+   standard normal $z_j$ and a positive group scale $\tau$. Posterior
+   draws propagate uncertainty in the intercept and group scale. The
+   example reports posterior mean rates and central 90% intervals.
+   This model also changes the distribution of rates from beta to
+   logistic-normal, so the comparison reflects both choices.
+
+$$
+\ell(a,b) = \sum_j \left[\log B(a+y_j,b+n_j-y_j) - \log B(a,b)\right]
+  + \text{constant}.
+$$
+
+```python
+import numpy as np
+import pandas as pd
+
+fit = lp.stan_glm("events ~ 1", cities, family=lp.binomial(),
+                  trials="population", group="city", chains=4)
+rates = fit.posterior_epred(cities)
+future = pd.DataFrame({"city": ["C00", "new", "new"]})
+rates_new = fit.posterior_epred(future, allow_new_groups=True,
+                                rng=np.random.default_rng(7))
+```
+
+`group=` names one column outside the formula for any supported family.
+The noncentered deviation `group_sd * z_group[j]` enters the linear
+predictor. `prior_group` sets the prior on `group_sd` (default half-normal
+with scale 1). `fit.group_levels` gives the order of the latent effects.
+Known groups reuse their posterior deviations. Unseen groups raise by
+default. With `allow_new_groups=True`, each distinct unseen label gets
+one fresh deviation per posterior draw, shared across all its rows within
+that call. Separate calls resample new effects. Pass a NumPy `Generator`
+via `rng` for reproducibility. Replicated outcomes still have separate
+observation noise. Group labels are required and cannot be missing.
+
 ## Formula Handling
 
 Formulas are parsed by Formulaic. The model has an explicit Stan intercept
 parameter named `alpha`, so the Formulaic intercept column is removed before
 the design matrix is sent to Stan.
 
-This means:
-
-```python
-lp.stan_glm("y ~ x", data=df, ...)
-```
-
-fits:
+For a fixed-intercept model, `y ~ x` gives
 
 ```text
 eta = alpha + beta_x * x
 ```
 
-not:
-
-```text
-eta = alpha + beta_intercept + beta_x * x
-```
+Use `y ~ 0 + x` to fix the global intercept at zero. Ordered logit
+always fixes it at zero.
 
 Formulaic model state is retained on fitted objects so that prediction data is
 encoded consistently with the training data.
@@ -196,7 +302,8 @@ Defaults are:
 
 - coefficients: `normal(0, 2.5)`
 - intercept: `normal(0, 5)`
-- auxiliary parameter: `normal(0, 2.5)`
+- Gaussian residual scale: half-normal with scale 2.5
+- NB2 precision: half-normal with scale 5
 
 ## Fitted Model API
 
@@ -210,9 +317,11 @@ Useful methods:
 - `fit.beta_draws()` returns coefficient draws.
 - `fit.alpha_draws()` returns intercept draws.
 - `fit.linear_predictor(new_data)` returns posterior draws of `eta`.
-- `fit.posterior_epred(new_data)` returns posterior draws of expected outcomes.
+- `fit.posterior_epred(new_data)` returns conditional means for Gaussian and
+  count families, success probabilities for Bernoulli and binomial, and
+  category probabilities for ordered logit.
 - `fit.posterior_predict(new_data)` returns posterior predictive draws.
-- `fit.to_arviz()` converts to `arviz.InferenceData`.
+- `fit.to_arviz()` converts the fit to ArviZ's inference data format.
 - `fit.loo()` runs PSIS-LOO through ArviZ.
 
 For grouped binomial models, `posterior_predict()` requires trial counts for
@@ -221,6 +330,17 @@ the prediction data:
 ```python
 y_rep = fit.posterior_predict(new_df, trials=new_df["n_trials"].to_numpy())
 ```
+
+By default Stan saves `y_rep` and one `log_lik` per training row per draw.
+Ordered logit uses the log probability of the observed label. ArviZ
+receives `log_lik` in the `log_likelihood` group. For grouped fits these
+values condition on the sampled group effects. Row-wise PSIS-LOO does
+not estimate performance on an entirely new group. Use held-out groups
+to answer that question.
+
+Set `generated_quantities=False` for faster fitting without either array.
+All prediction helpers still work. ArviZ then omits the log-likelihood
+group and `fit.loo()` raises a clear error.
 
 ## Stan Model Cache
 
@@ -254,6 +374,7 @@ Run tests:
 
 ```bash
 uv run pytest -q
+LAPYLACE_TEST_STAN=1 uv run pytest -q
 ```
 
 Run a quick import check:
@@ -264,9 +385,9 @@ uv run python -c "import lapylace as lp; print(lp.gaussian())"
 
 ## Current Limitations
 
-- Only one-sided response formulas are supported.
+- Formulas require a single numeric response.
 - Supported links are fixed by family.
-- Offsets, weights, random effects, and distributional formulas are not yet
-  implemented.
+- Varying slopes, multiple grouping factors, weights and distributional
+  formulas are unsupported. Offsets are available for Poisson and NB2.
 - Sampling requires a local CmdStan installation.
 - Sparse matrices are not currently used.
