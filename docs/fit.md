@@ -175,6 +175,7 @@ city, leaving out one row generally keeps information from its city.
 All six GLM families support one grouping column and one shared scale.
 For example, `"events ~ load"` with `group="city"` estimates a common load
 slope and a separate baseline per city. `prior_group` controls the positive
-scale, while the standardized deviations remain Gaussian. Varying slopes,
-crossed factors, scales indexed by another grouping variable and
-non-Gaussian deviation distributions require additional model support.
+scale, while the standardized deviations remain Gaussian. For a continuous
+response with an identity link, [crossed slopes and nested priors](hierarchy.md)
+shows how to vary slopes, index their scales separately and use Student-t
+deviations with the separate `stan_hierarchy` interface.
