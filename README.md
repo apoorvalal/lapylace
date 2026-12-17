@@ -14,8 +14,9 @@ Python* without forcing each page to write bespoke Stan code.
 | --- | --- |
 | [Estimate response times, success probabilities, counts and ordered ratings](docs/glm.md) | [`uv run python examples/glms.py`](examples/glms.py) |
 | [Estimate partially pooled city rates and predict a held-out city](docs/fit.md) | [`uv run python examples/city_rates.py`](examples/city_rates.py) |
+| [Estimate crossed school and tutor slopes with nested priors](docs/hierarchy.md) | [`uv run python examples/crossed_slopes.py`](examples/crossed_slopes.py) |
 
-Both scripts generate synthetic data and run four CmdStan chains. For
+These scripts generate synthetic data and run four CmdStan chains. For
 the local HTML guides and API reference, run
 `uv run --locked --with pdoc python docs/build.py` and open
 `build/docs/index.html`. MathJax loads from a CDN.
@@ -255,6 +256,26 @@ that call. Separate calls resample new effects. Pass a NumPy `Generator`
 via `rng` for reproducibility. Replicated outcomes still have separate
 observation noise. Group labels are required and cannot be missing.
 
+## Crossed Gaussian Slopes
+
+Use `stan_hierarchy` when two grouping factors cross or when a group's
+prior depends on other keys. Here the slope on `x` varies by school,
+while the slope on `z` varies independently by tutor. The school table
+maps each school to a district for its prior mean and a band for its SD.
+
+```python
+import lapylace as lp
+from examples.crossed_slopes import simulate, specification
+
+data, tables = simulate()
+fit = lp.stan_hierarchy("y ~ w", data, nodes=specification(), tables=tables,
+                        chains=4, seed=45, adapt_delta=0.95)
+school_slopes = dict(zip(fit.levels["b"], fit.node_draws("b").mean(axis=0)))
+```
+
+The [hierarchy guide](docs/hierarchy.md) defines the graph and walks
+through predicting two new schools in the same new district.
+
 ## Formula Handling
 
 Formulas are parsed by Formulaic. The model has an explicit Stan intercept
@@ -387,7 +408,8 @@ uv run python -c "import lapylace as lp; print(lp.gaussian())"
 
 - Formulas require a single numeric response.
 - Supported links are fixed by family.
-- Varying slopes, multiple grouping factors, weights and distributional
-  formulas are unsupported. Offsets are available for Poisson and NB2.
+- Varying slopes and crossed factors require Gaussian identity models via
+  `stan_hierarchy`. Weights and distributional formulas are unsupported.
+  Offsets are available for Poisson and NB2 via `stan_glm`.
 - Sampling requires a local CmdStan installation.
 - Sparse matrices are not currently used.
