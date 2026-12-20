@@ -50,8 +50,14 @@
 
             <h2>Contents</h2>
             <ul>
-  <li><a href="#bayesian-generalized-linear-models">Bayesian generalized linear models</a>
+  <li><a href="#formula-first-bayesian-glms">Formula-first Bayesian GLMs</a>
   <ul>
+    <li><a href="#estimate-a-mean-response-time-and-a-future-wait">Estimate a mean response time and a future wait</a></li>
+    <li><a href="#estimate-a-change-in-on-time-probability">Estimate a change in on-time probability</a></li>
+    <li><a href="#estimate-how-many-of-40-requests-will-arrive-on-time">Estimate how many of 40 requests will arrive on time</a></li>
+    <li><a href="#estimate-failure-rates-and-check-for-excess-zeros">Estimate failure rates and check for excess zeros</a></li>
+    <li><a href="#estimate-probabilities-for-ratings-from-1-to-4">Estimate probabilities for ratings from 1 to 4</a></li>
+    <li><a href="#check-the-fit-before-reporting-estimates">Check the fit before reporting estimates</a></li>
     <li><a href="#design-and-likelihoods">Design and likelihoods</a></li>
     <li><a href="#priors-and-posterior">Priors and posterior</a></li>
     <li><a href="#prediction-replication-and-model-comparison">Prediction, replication and model comparison</a></li>
@@ -81,25 +87,166 @@
                     <h1 class="modulename">
 <a href="./../lapylace.html">lapylace</a><wbr>.glm    </h1>
 
-                        <div class="docstring"><h1 id="bayesian-generalized-linear-models">Bayesian generalized linear models</h1>
+                        <div class="docstring"><h1 id="formula-first-bayesian-glms">Formula-first Bayesian GLMs</h1>
 
-<p><code><a href="#stan_glm">lapylace.glm.stan_glm</a></code> uses Formulaic to construct the design and
-<code>lapylace.stan</code> to generate a Stan model. The following example uses a
-Gaussian response and requires a working CmdStan installation.</p>
+<p>Run <code>uv run python examples/glms.py</code> from the repository root after
+<code>uv sync</code> and CmdStan installation. The script estimates six models on
+the same 180 synthetic service teams. Each row describes a team at a
+workload measured in standard deviations. The examples below use the
+script's data generator. Run the blocks in order from a Python session
+started with <code>uv run python</code> at the repository root.</p>
 
 <div class="pdoc-code codehilite">
 <pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">lapylace</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">lp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">examples.glms</span><span class="w"> </span><span class="kn">import</span> <span class="n">synthetic_data</span>
 
-<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
-<span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">100</span><span class="p">)})</span>
-<span class="n">fit</span> <span class="o">=</span> <span class="n">lp</span><span class="o">.</span><span class="n">stan_glm</span><span class="p">(</span><span class="s2">&quot;y ~ x&quot;</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">chains</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">show_progress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">summary</span><span class="p">([</span><span class="s2">&quot;alpha&quot;</span><span class="p">,</span> <span class="s2">&quot;beta&quot;</span><span class="p">,</span> <span class="s2">&quot;sigma&quot;</span><span class="p">]))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">posterior_epred</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">synthetic_data</span><span class="p">()</span>
+<span class="n">new</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;load&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]})</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">83</span><span class="p">)</span>
+<span class="n">sample</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">chains</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">iter_warmup</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">iter_sampling</span><span class="o">=</span><span class="mi">750</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
+              <span class="n">show_progress</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">adapt_delta</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
 </code></pre>
 </div>
+
+<p>The formula names the outcome on the left and predictors on the right.
+<code>family</code> determines what one observation means. <code>sample</code> supplies the same
+sampler settings throughout. Without sampling keywords <code><a href="#stan_glm">stan_glm</a></code> returns
+a CmdStan model, so include <code>**sample</code> to obtain a fitted object.</p>
+
+<p>For a shared slope and a different baseline per group, continue to
+<a href="fit.html">Partial pooling with varying intercepts</a>.</p>
+
+<h2 id="estimate-a-mean-response-time-and-a-future-wait">Estimate a mean response time and a future wait</h2>
+
+<div class="pdoc-code codehilite">
+<pre><span></span><code><span class="n">timing</span> <span class="o">=</span> <span class="n">lp</span><span class="o">.</span><span class="n">stan_glm</span><span class="p">(</span><span class="s2">&quot;minutes ~ load&quot;</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">prior_intercept</span><span class="o">=</span><span class="n">lp</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="o">**</span><span class="n">sample</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">timing</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">timing</span><span class="o">.</span><span class="n">summary</span><span class="p">([</span><span class="s2">&quot;alpha&quot;</span><span class="p">,</span> <span class="s2">&quot;beta&quot;</span><span class="p">,</span> <span class="s2">&quot;sigma&quot;</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">timing</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">divergences</span><span class="p">)</span>
+<span class="n">mean</span> <span class="o">=</span> <span class="n">timing</span><span class="o">.</span><span class="n">posterior_epred</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
+<span class="n">future</span> <span class="o">=</span> <span class="n">timing</span><span class="o">.</span><span class="n">posterior_predict</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">draws</span> <span class="ow">in</span> <span class="p">(</span><span class="n">mean</span><span class="p">,</span> <span class="n">future</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">draws</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p>Gaussian is the default. <code>alpha</code> measures the expected time at average
+load. <code>beta[1]</code> measures the change in minutes for one more standard
+deviation of load. Match slopes to <code>timing.columns</code> in order. The sample
+run estimated about 2.07 extra minutes per standard deviation.</p>
+
+<p>Both arrays have 3,000 posterior draws and two prediction rows. At
+average load the middle 90% of mean draws spanned about 11.65 to 12.11
+minutes. For one future wait it spanned about 8.72 to 14.96 minutes.
+Use the second interval to describe what a customer might experience.</p>
+
+<h2 id="estimate-a-change-in-on-time-probability">Estimate a change in on-time probability</h2>
+
+<div class="pdoc-code codehilite">
+<pre><span></span><code><span class="n">single</span> <span class="o">=</span> <span class="n">lp</span><span class="o">.</span><span class="n">stan_glm</span><span class="p">(</span><span class="s2">&quot;on_time ~ load&quot;</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="n">lp</span><span class="o">.</span><span class="n">bernoulli</span><span class="p">(),</span> <span class="o">**</span><span class="n">sample</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">single</span><span class="o">.</span><span class="n">posterior_epred</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
+<span class="n">difference</span> <span class="o">=</span> <span class="n">p</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">p</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">difference</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">]))</span>
+</code></pre>
+</div>
+
+<p>One observation is one binary result per team, coded 0 or 1. A slope
+on the log-odds scale can be hard to interpret. Subtracting probabilities
+within each draw gives a contrast on the probability scale while preserving
+the dependence between both predictions. The median change was about
+$-0.12$, a decrease of 12 percentage points. This is a model-based
+association. A causal interpretation would require additional assumptions.</p>
+
+<h2 id="estimate-how-many-of-40-requests-will-arrive-on-time">Estimate how many of 40 requests will arrive on time</h2>
+
+<div class="pdoc-code codehilite">
+<pre><span></span><code><span class="n">batch</span> <span class="o">=</span> <span class="n">lp</span><span class="o">.</span><span class="n">stan_glm</span><span class="p">(</span><span class="s2">&quot;met ~ load&quot;</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="n">lp</span><span class="o">.</span><span class="n">binomial</span><span class="p">(),</span>
+                    <span class="n">trials</span><span class="o">=</span><span class="s2">&quot;requests&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">sample</span><span class="p">)</span>
+<span class="n">expected</span> <span class="o">=</span> <span class="mi">40</span> <span class="o">*</span> <span class="n">batch</span><span class="o">.</span><span class="n">posterior_epred</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
+<span class="n">realized</span> <span class="o">=</span> <span class="n">batch</span><span class="o">.</span><span class="n">posterior_predict</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="n">trials</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">expected</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">realized</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p>Here each row records successes out of a known number of trials. Supply
+counts, never percentages. The two posterior expected counts were about
+27.5 and 21.1. Predicted realized counts are integers. The grouped
+binomial likelihood aggregates trials within a row. The separate <code>group</code>
+option shares information across rows through a varying intercept.</p>
+
+<h2 id="estimate-failure-rates-and-check-for-excess-zeros">Estimate failure rates and check for excess zeros</h2>
+
+<div class="pdoc-code codehilite">
+<pre><span></span><code><span class="n">periods</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;load&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="s2">&quot;days&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">df</span><span class="o">.</span><span class="n">failures</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="k">for</span> <span class="n">family</span> <span class="ow">in</span> <span class="p">[</span><span class="n">lp</span><span class="o">.</span><span class="n">poisson</span><span class="p">(),</span> <span class="n">lp</span><span class="o">.</span><span class="n">nb2</span><span class="p">()]:</span>
+    <span class="n">fit</span> <span class="o">=</span> <span class="n">lp</span><span class="o">.</span><span class="n">stan_glm</span><span class="p">(</span><span class="s2">&quot;failures ~ load&quot;</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="n">family</span><span class="p">,</span> <span class="n">exposure</span><span class="o">=</span><span class="s2">&quot;days&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">sample</span><span class="p">)</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">posterior_epred</span><span class="p">(</span><span class="n">periods</span><span class="p">)</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">expected</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">expected</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">family</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">expected</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+    <span class="n">replicated</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">stan_variable</span><span class="p">(</span><span class="s2">&quot;y_rep&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">((</span><span class="n">replicated</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">]))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">loo</span><span class="p">())</span>
+</code></pre>
+</div>
+
+<p>The first prediction is a daily rate. The second is an expected count
+over two days. With the same load, doubling the duration doubles the
+expected count in every draw. Supply positive <code>exposure="days"</code> or its
+logarithm as <code>offset=np.log(df.days)</code>. A named column is read again at
+prediction time. For an array fit, supply a fresh vector of offsets or
+exposures with every prediction. Explicit values override a named column.</p>
+
+<p>The script simulates overdispersed counts. Both models estimated roughly
+0.82 failures per day at average load. Yet 23% of teams recorded zero
+failures. In replicated datasets, the middle 90% of zero fractions was
+roughly 7-14% under Poisson and 16-28% under NB2. The latter reproduced
+a feature the Poisson model missed. The comparison uses each team's
+actual observation period and load.</p>
+
+<h2 id="estimate-probabilities-for-ratings-from-1-to-4">Estimate probabilities for ratings from 1 to 4</h2>
+
+<div class="pdoc-code codehilite">
+<pre><span></span><code><span class="n">ratings</span> <span class="o">=</span> <span class="n">lp</span><span class="o">.</span><span class="n">stan_glm</span><span class="p">(</span><span class="s2">&quot;rating ~ load&quot;</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="n">lp</span><span class="o">.</span><span class="n">ordered_logit</span><span class="p">(),</span> <span class="o">**</span><span class="n">sample</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ratings</span><span class="o">.</span><span class="n">summary</span><span class="p">([</span><span class="s2">&quot;beta&quot;</span><span class="p">,</span> <span class="s2">&quot;cutpoints&quot;</span><span class="p">]))</span>
+<span class="n">prob</span> <span class="o">=</span> <span class="n">ratings</span><span class="o">.</span><span class="n">posterior_epred</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">prob</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prob</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">ratings</span><span class="o">.</span><span class="n">posterior_predict</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">labels</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span>
+</code></pre>
+</div>
+
+<p>Use consecutive integer labels starting at 1, with every category present
+in the fitted rows. The last axis of <code>prob</code> is in label order, so
+<code>prob[:, :, 0]</code> gives the probability of rating 1. The example estimated
+about 27% at average load and 54% at higher load. <code>labels</code> has one sampled
+integer per draw and row. The order carries information even if the
+distance between adjacent ratings has no physical units.</p>
+
+<h2 id="check-the-fit-before-reporting-estimates">Check the fit before reporting estimates</h2>
+
+<ul>
+<li>Inspect <code>fit.result.divergences</code> by chain. Investigate divergences and
+the scaling of the predictors and priors before relying on intervals.</li>
+<li>Use <code>fit.summary</code> to check that free parameters have R-hat near one and
+enough effective samples for the desired precision. Compare Monte Carlo
+standard errors with the size of the contrasts you intend to report.
+A constant such as ordered logit's fixed <code>alpha</code> has no meaningful R-hat.</li>
+<li>Compare observed features with <code>y_rep</code>, as with the zero fractions above.
+Sampler convergence alone cannot identify a poor likelihood.</li>
+<li>Compare <code>fit.loo()</code> only on the same response and held-out units. Higher
+expected log predictive density favors better prediction. Inspect
+Pareto diagnostics and uncertainty in paired differences. Refit
+influential held-out cases when importance sampling is unreliable.
+<code>fit.to_arviz()</code> provides the draws and pointwise likelihoods.</li>
+</ul>
+
+<p>The reported values illustrate one seeded run. Small differences across
+platforms and Stan versions are expected.</p>
 
 <h2 id="design-and-likelihoods">Design and likelihoods</h2>
 
@@ -107,8 +254,8 @@ Gaussian response and requires a working CmdStan installation.</p>
 Formulaic's intercept is represented by $\alpha$ exactly once.
 For <code>y ~ 0 + x</code> or <code>y ~ x - 1</code>, $\alpha$ is fixed at zero.
 The responses are conditionally independent given the parameters.
-<code>lapylace.families</code> supplies four likelihoods. The following expressions
-include normalizing constants for the pointwise log likelihoods.</p>
+<code>lapylace.families</code> supplies six likelihoods. The following equations
+describe the fitted outcomes and pointwise log likelihoods.</p>
 
 <h3 id="gaussian-with-identity-link">Gaussian with identity link</h3>
 
@@ -121,7 +268,8 @@ $$</p>
 <p>The identity-link Gaussian likelihood can be evaluated using a small QR
 factor. For $D=[1,X,y]=QR$ and $c=(\alpha,\beta^\top,-1)^\top$,
 orthogonality gives $\sum_i(y_i-\eta_i)^2=\lVert Rc\rVert^2$.
-When $n\ge 8(K+2)$ and $K\le128$, Stan factors $D$ once per chain and
+Without varying intercepts, when $n\ge 8(K+2)$ and $K\le128$, Stan
+factors $D$ once per chain and
 evaluates $-n\log\sigma-\lVert Rc\rVert^2/(2\sigma^2)$ up to constants.
 The coefficient priors stay on the original scale. Other designs use
 <code>normal_id_glm</code>. Both paths evaluate individual log likelihoods on
@@ -150,8 +298,37 @@ for expected grouped counts.</p>
 \ell_i=y_i\eta_i-\exp(\eta_i)-\log(y_i!).
 $$</p>
 
-<p>An exposure variable in the formula estimates a coefficient. Fixed offsets
-are unsupported.</p>
+<p>For Poisson and NB2 the exposure adds $\log E_i$ to $\eta_i$ with
+coefficient one. Adding an ordinary predictor to the formula instead
+estimates a slope.</p>
+
+<h3 id="nb2-with-log-link">NB2 with log link</h3>
+
+<p>The mean is $\mu_i=\exp(\eta_i)$ and conditional variance is
+$\mu_i+\mu_i^2/\phi$. Larger $\phi$ approaches Poisson dispersion.
+The likelihood for observation $i$ is</p>
+
+<p>$$
+P(Y_i=y)=\frac{\Gamma(y+\phi)}{\Gamma(\phi)y!}
+\left(\frac{\phi}{\phi+\mu_i}\right)^\phi
+\left(\frac{\mu_i}{\phi+\mu_i}\right)^y .
+$$</p>
+
+<h3 id="ordered-logit-with-proportional-odds">Ordered logit with proportional odds</h3>
+
+<p>For $C$ labels, the $C-1$ cutpoints have independent normal priors
+with scale 5 conditioned on strict ordering. The global intercept is
+fixed at zero to identify the location. Keep the default Formulaic
+intercept for reference coding. A full set of dummy columns would
+reintroduce a constant. With $F$ the logistic CDF, $c_0=-\infty$ and
+$c_C=+\infty$, the category probabilities are</p>
+
+<p>$$
+P(Y_i=k)=F(c_k-\eta_i)-F(c_{k-1}-\eta_i).
+$$</p>
+
+<p>All cutpoints share a slope. The pointwise log likelihood is the log
+probability of the observed label.</p>
 
 <h2 id="priors-and-posterior">Priors and posterior</h2>
 
@@ -159,7 +336,8 @@ are unsupported.</p>
 $\alpha\sim N(0,5^2)$, $\beta_j\sim N(0,2.5^2)$, and for the Gaussian
 model $\sigma\sim N(0,2.5^2)$ restricted to positive values.
 <code>prior</code> is shared by all slopes, <code>prior_intercept</code> applies only to a free
-intercept, and <code>prior_aux</code> applies to $\sigma$. Predictors are in the units
+intercept, and <code>prior_aux</code> applies to Gaussian $\sigma$ or NB2 $\phi$
+(default half-normal with scale 5 for $\phi$). Predictors are in the units
 defined by the formula. Check whether these scales are plausible for the
 chosen units and link.</p>
 
@@ -184,9 +362,10 @@ Omitting all sampler keywords returns a model object without sampling.</p>
 <h2 id="prediction-replication-and-model-comparison">Prediction, replication and model comparison</h2>
 
 <p><code><a href="../lapylace.html#BayesGLMFit">lapylace.fit.BayesGLMFit</a></code> reuses fitted feature encodings. Returned
-prediction matrices have draws along rows and observations along columns.
+predictions have draws along the first axis and observations along the
+second. Ordered probabilities add a third axis for categories.
 For a new design $X_*$, <code>linear_predictor</code> computes
-$\eta_*^{(s)}=\alpha^{(s)}+X_*\beta^{(s)}$.
+$\eta_*^{(s)}=\alpha^{(s)}+X_*\beta^{(s)}$ plus any offset and group effect.
 <code>posterior_epred</code> applies the inverse link separately to each draw.
 Averaging these values estimates the posterior mean on the response
 scale, subject to the grouped-binomial convention above.
@@ -204,31 +383,38 @@ $$</p>
 
 <p>The raw importance ratios for observation $i$ are proportional to
 $\exp(-\ell_i(\psi^{(s)}))$. Inspect Pareto tail diagnostics before
-comparing models. The leave-out unit is a row, hence a whole group for
-grouped counts. With <code>generated_quantities=False</code> the two training arrays
+comparing models. The leave-out unit is one row, hence one batch of
+trials for grouped counts. Several rows may share a group effect.
+With <code>generated_quantities=False</code> the two training arrays
 are absent and <code>loo</code> is unavailable. Prediction on supplied data still works.</p>
 </div>
 
-                
-                
-                
+
+
+
             </section>
                 <section id="stan_glm">
                     <div class="attr function">
-            
-        <span class="def">def</span>
-        <span class="name">stan_glm</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="n">formula</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">data</span><span class="p">:</span> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span>,</span><span class="param">	<span class="o">*</span>,</span><span class="param">	<span class="n">family</span><span class="p">:</span> <span class="n"><a href="../lapylace.html#Family">lapylace.Family</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">prior</span><span class="p">:</span> <span class="n"><a href="../lapylace.html#Prior">lapylace.Prior</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">prior_intercept</span><span class="p">:</span> <span class="n"><a href="../lapylace.html#Prior">lapylace.Prior</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">prior_aux</span><span class="p">:</span> <span class="n"><a href="../lapylace.html#Prior">lapylace.Prior</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">trials</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="nb">compile</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>,</span><span class="param">	<span class="n">generated_quantities</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>,</span><span class="param">	<span class="o">**</span><span class="n">sample_kwargs</span></span><span class="return-annotation">) -> <span class="n"><a href="../lapylace.html#BayesGLMFit">lapylace.BayesGLMFit</a></span> <span class="o">|</span> <span class="n">cmdstanpy</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">CmdStanModel</span>:</span></span>
 
-        
+        <span class="def">def</span>
+        <span class="name">stan_glm</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="n">formula</span><span class="p">:</span> <span class="nb">str</span>,</span><span class="param">	<span class="n">data</span><span class="p">:</span> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span>,</span><span class="param">	<span class="o">*</span>,</span><span class="param">	<span class="n">family</span><span class="p">:</span> <span class="n"><a href="../lapylace.html#Family">lapylace.Family</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">prior</span><span class="p">:</span> <span class="n"><a href="../lapylace.html#Prior">lapylace.Prior</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">prior_intercept</span><span class="p">:</span> <span class="n"><a href="../lapylace.html#Prior">lapylace.Prior</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">prior_aux</span><span class="p">:</span> <span class="n"><a href="../lapylace.html#Prior">lapylace.Prior</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">trials</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">group</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">prior_group</span><span class="p">:</span> <span class="n"><a href="../lapylace.html#Prior">lapylace.Prior</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">offset</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">exposure</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="nb">compile</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>,</span><span class="param">	<span class="n">generated_quantities</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>,</span><span class="param">	<span class="o">**</span><span class="n">sample_kwargs</span></span><span class="return-annotation">) -> <span class="n"><a href="../lapylace.html#BayesGLMFit">lapylace.BayesGLMFit</a></span> <span class="o">|</span> <span class="n">cmdstanpy</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">CmdStanModel</span>:</span></span>
+
+
     </div>
     <a class="headerlink" href="#stan_glm"></a>
-    
+
             <div class="docstring"><p>Fit a Bayesian GLM from a Formulaic formula.</p>
 
 <p>Parameters mirror the common <code>rstanarm::stan_glm()</code> path: a formula,
 a data frame, a likelihood family, weakly informative priors, and
 CmdStanPy sampling keyword arguments. Set generated_quantities=False to
 omit pointwise log_lik and y_rep when fitting for parameters or prediction.</p>
+
+<p>group names one varying-intercept column. prior_group controls its
+positive scale (default half-normal with scale 1). For Poisson and NB2,
+use a log-scale offset or positive exposure. For NB2, prior_aux controls
+phi (default half-normal with scale 5). Ordered logit fixes alpha at zero
+and requires consecutive outcomes 1 through C.</p>
 </div>
 
 

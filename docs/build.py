@@ -18,6 +18,8 @@ def main():
 ## Estimator guides
 
 - [Bayesian GLMs, priors and prediction](lapylace/glm.html)
+- [Partial pooling with varying intercepts](lapylace/fit.html)
+- [Crossed Gaussian slopes and nested priors](lapylace/hierarchy.html)
 - [Normal means and Stein shrinkage](lapylace/ebayes/normal.html)
 - [Marginal and prior modeling](lapylace/ebayes/mixture.html)
 - [Fay-Herriot and split-sample regression](lapylace/ebayes/regression.html)
@@ -30,10 +32,13 @@ def main():
 - [Marginal and prior modeling](ebayes/mixture.html)
 - [Fay-Herriot and split-sample regression](ebayes/regression.html)
 """
-    for module in ("glm", "ebayes.normal", "ebayes.mixture", "ebayes.regression"):
+    for module in ("glm", "fit", "hierarchy", "ebayes.normal", "ebayes.mixture", "ebayes.regression"):
         name = "lapylace." + module
         guide = docs / (module.split(".")[-1] + ".md")
-        import_module(name).__doc__ = guide.read_text(encoding="utf-8")
+        text = guide.read_text(encoding="utf-8")
+        for sibling in ("glm", "fit", "hierarchy"):
+            text = text.replace(f"]({sibling}.md)", f"]({sibling}.html)")
+        import_module(name).__doc__ = text
         modules.append(name)
     pdoc.render.configure(math=True, docformat="markdown", show_source=False)
     pdoc.pdoc(*modules, output_directory=args.output)
